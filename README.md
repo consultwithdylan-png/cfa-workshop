@@ -24,12 +24,20 @@ This is the registration page for the free weekly couch-flipping workshop (a web
 | `thank-you.html` | After registering: confirms the seat, offers add-to-calendar, and has the "showroom" mini-game where visitors walk around and meet students. |
 | `game.js` | The thank-you page game (canvas). A furniture showroom with couches, L/U sectionals, a counter, and student "booths". Student lines are in the `STUDENTS` object; the store sign text is drawn in `drawFloor`. Joystick sits on the right side on touch devices. |
 | `config.js` | **The settings file.** Workshop schedule, Zoom link, GHL webhook URL, GHL time zone. Most routine changes happen here. |
-| `app.js` | Works out the next workshop date, runs the countdowns, YouTube lightbox, and the form submit to GHL. |
+| `app.js` | Works out the next workshop date, runs the countdowns, YouTube lightbox, the form submit to GHL, and visit stats (`CFA_TRACK`). |
 | `styles.css` | All styles. Design tokens are at the top (`:root`). Newer additions are appended at the bottom. |
 | `privacy.html`, `tos.html` | Privacy Policy and Terms (served at `/privacy` and `/tos`). Both include the SMS/text-messaging sections required for A2P 10DLC. **Don't remove those.** |
 | `couch-scene.jpg` | Hero background photo (the gray sectional against a brick wall). |
 
 The logo image is hosted on GHL's CDN (`assets.cdn.filesafe.space/...`), not in this repo.
+
+## Visit stats
+
+Every page load sends a tiny `view` signal, and a valid form submit sends `optin`, to `statsUrl` in `config.js` (the course platform's `/api/track`). See the numbers at **learn.couchflippingacademy.com/admin → Landing page**: page views, unique visitors, opt-ins, conversion rate, and where visitors came from.
+
+- No cookies and nothing personal is sent. The visitor's source (utm tags or referring site) is kept in `sessionStorage` for that tab only, so an opt-in is credited to the same source.
+- Tag links you post or run as ads with `?utm_source=facebook&utm_campaign=ad-name` to see them by name.
+- Set `statsUrl: ""` to turn it off. The tracking code lives in the `cfa-academy` repo (`functions/api/track.js`).
 
 ## Workshop schedule (`config.js`)
 

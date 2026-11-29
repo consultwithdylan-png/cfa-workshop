@@ -1,3 +1,27 @@
+// Visit stats → learn.couchflippingacademy.com/admin → Landing page. No cookies.
+// Remembers where the visitor came from (utm tags or referring site) for this tab only,
+// so an opt-in is credited to the same source as the visit.
+window.CFA_TRACK = (function () {
+  var C = window.CFA_CONFIG || {};
+  var src = {};
+  try {
+    var q = new URLSearchParams(location.search);
+    var saved = JSON.parse(sessionStorage.getItem("cfa_src") || "null");
+    if (q.get("utm_source") || !saved) {
+      src = { s: q.get("utm_source") || "", c: q.get("utm_campaign") || "", r: document.referrer || "" };
+      sessionStorage.setItem("cfa_src", JSON.stringify(src));
+    } else src = saved;
+  } catch (e) {}
+  return function (event) {
+    if (!C.statsUrl || !navigator.sendBeacon) return;
+    try {
+      var body = JSON.stringify({ e: event, p: location.pathname, s: src.s, c: src.c, r: src.r });
+      navigator.sendBeacon(C.statsUrl, new Blob([body], { type: "text/plain" }));
+    } catch (e) {}
+  };
+})();
+window.CFA_TRACK("view");
+
 (function () {
   var C = window.CFA_CONFIG || {};
 
@@ -112,6 +136,7 @@
     }
     msg.textContent = "";
     btn.disabled = true; btn.textContent = "Saving your seat…";
+    window.CFA_TRACK("optin");
 
     var go = function () {
       location.href = (C.thankYouPage || "thank-you.html") + "?name=" + encodeURIComponent(data.first_name);

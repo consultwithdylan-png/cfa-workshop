@@ -26,5 +26,10 @@ window.CFA_CONFIG = {
   ghlWebhookUrl: "https://services.leadconnectorhq.com/hooks/1BTr0PfdShOJjKXWB7Ab/webhook-trigger/4488126d-6ea2-4080-b360-fb0549a64e36",
 
   // Where people land after registering
-  thankYouPage: "thank-you.html"
+  thankYouPage: "thank-you.html",
+
+  // Page views and opt-ins are counted here (no cookies, nothing personal).
+  // View the numbers at learn.couchflippingacademy.com/admin → Landing page.
+  // Set to "" to turn counting off.
+  statsUrl: "https://learn.couchflippingacademy.com/api/track"
 };
