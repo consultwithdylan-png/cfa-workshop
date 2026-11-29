@@ -1,4 +1,4 @@
-// Visit stats → learn.couchflippingacademy.com/admin → Landing page. No cookies.
+// Visit stats → learn.couchflippingacademy.com/admin → Landing page, and a copy of each sign-up → Leads. No cookies.
 // Remembers where the visitor came from (utm tags or referring site) for this tab only,
 // so an opt-in is credited to the same source as the visit.
 window.CFA_TRACK = (function () {
@@ -12,13 +12,17 @@ window.CFA_TRACK = (function () {
       sessionStorage.setItem("cfa_src", JSON.stringify(src));
     } else src = saved;
   } catch (e) {}
-  return function (event) {
-    if (!C.statsUrl || !navigator.sendBeacon) return;
-    try {
-      var body = JSON.stringify({ e: event, p: location.pathname, s: src.s, c: src.c, r: src.r });
-      navigator.sendBeacon(C.statsUrl, new Blob([body], { type: "text/plain" }));
-    } catch (e) {}
+  var send = function (url, obj) {
+    if (!url || !navigator.sendBeacon) return;
+    try { navigator.sendBeacon(url, new Blob([JSON.stringify(obj)], { type: "text/plain" })); } catch (e) {}
   };
+  var track = function (event) { send(C.statsUrl, { e: event, p: location.pathname, s: src.s, c: src.c, r: src.r }); };
+  // Copy of a sign-up for the Leads pipeline (GHL still gets the lead from the form).
+  track.lead = function (d) {
+    send(C.leadsUrl, { name: d.full_name, email: d.email, phone: d.phone, sms_consent: d.sms_consent,
+      workshop_label: d.webinar_label, workshop_iso: d.webinar_iso, s: src.s, c: src.c, r: src.r });
+  };
+  return track;
 })();
 window.CFA_TRACK("view");
 
@@ -137,6 +141,7 @@ window.CFA_TRACK("view");
     msg.textContent = "";
     btn.disabled = true; btn.textContent = "Saving your seat…";
     window.CFA_TRACK("optin");
+    window.CFA_TRACK.lead(data);
 
     var go = function () {
       location.href = (C.thankYouPage || "thank-you.html") + "?name=" + encodeURIComponent(data.first_name);

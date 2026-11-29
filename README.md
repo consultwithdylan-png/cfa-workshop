@@ -37,7 +37,8 @@ Every page load sends a tiny `view` signal, and a valid form submit sends `optin
 
 - No cookies and nothing personal is sent. The visitor's source (utm tags or referring site) is kept in `sessionStorage` for that tab only, so an opt-in is credited to the same source.
 - Tag links you post or run as ads with `?utm_source=facebook&utm_campaign=ad-name` to see them by name.
-- Set `statsUrl: ""` to turn it off. The tracking code lives in the `cfa-academy` repo (`functions/api/track.js`).
+- A valid form submit also sends a copy of the sign-up (name, email, phone only if they opted in to texts, workshop date, source) to `leadsUrl`, for the pipeline at **/admin → Leads**. GHL still gets every lead from the webhook as before.
+- Set `statsUrl: ""` or `leadsUrl: ""` to turn either off. The tracking code lives in the `cfa-academy` repo (`functions/api/track.js`).
 
 ## Workshop schedule (`config.js`)
 

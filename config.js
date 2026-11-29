@@ -31,5 +31,10 @@ window.CFA_CONFIG = {
   // Page views and opt-ins are counted here (no cookies, nothing personal).
   // View the numbers at learn.couchflippingacademy.com/admin → Landing page.
   // Set to "" to turn counting off.
-  statsUrl: "https://learn.couchflippingacademy.com/api/track"
+  statsUrl: "https://learn.couchflippingacademy.com/api/track",
+
+  // A copy of each sign-up (name, email, phone if they agreed to texts, workshop date) goes here
+  // for the pipeline at learn.couchflippingacademy.com/admin → Leads. GHL still gets every lead.
+  // Set to "" to turn it off.
+  leadsUrl: "https://learn.couchflippingacademy.com/api/lead"
 };
