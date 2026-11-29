@@ -18,9 +18,18 @@ window.CFA_TRACK = (function () {
   };
   var track = function (event) { send(C.statsUrl, { e: event, p: location.pathname, s: src.s, c: src.c, r: src.r }); };
   // Copy of a sign-up for the Leads pipeline (GHL still gets the lead from the form).
+  // Resolves with the person's own join link (or "" if anything goes wrong, so the plain Zoom link is used).
+  // Never waits more than 3 seconds, so the form can't get stuck.
   track.lead = function (d) {
-    send(C.leadsUrl, { name: d.full_name, email: d.email, phone: d.phone, sms_consent: d.sms_consent,
-      workshop_label: d.webinar_label, workshop_iso: d.webinar_iso, s: src.s, c: src.c, r: src.r });
+    if (!C.leadsUrl || !window.fetch) return Promise.resolve("");
+    var body = JSON.stringify({ name: d.full_name, email: d.email, phone: d.phone, sms_consent: d.sms_consent,
+      workshop_label: d.webinar_label, workshop_iso: d.webinar_iso, zoom: d.webinar_link, s: src.s, c: src.c, r: src.r });
+    var timeout = new Promise(function (res) { setTimeout(function () { res(""); }, 3000); });
+    var call = fetch(C.leadsUrl, { method: "POST", headers: { "Content-Type": "text/plain" }, body: body, keepalive: true })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { return (j && /^https:\/\/learn\.couchflippingacademy\.com\/join\//.test(j.join)) ? j.join : ""; })
+      .catch(function () { return ""; });
+    return Promise.race([call, timeout]);
   };
   return track;
 })();
@@ -141,17 +150,20 @@ window.CFA_TRACK("view");
     msg.textContent = "";
     btn.disabled = true; btn.textContent = "Saving your seat…";
     window.CFA_TRACK("optin");
-    window.CFA_TRACK.lead(data);
 
     var go = function () {
       location.href = (C.thankYouPage || "thank-you.html") + "?name=" + encodeURIComponent(data.first_name);
     };
-    if (!C.ghlWebhookUrl) { console.warn("CFA: ghlWebhookUrl not set in config.js — lead not sent."); return go(); }
-
-    fetch(C.ghlWebhookUrl, {
-      method: "POST", mode: "no-cors",
-      body: new URLSearchParams(data) // form-encoded: works cross-origin without CORS preflight
-    }).then(go, go);
+    // Save the sign-up for the Leads pipeline first; it returns their personal join link, which goes to
+    // GHL as webinar_link so the reminders carry it. A tap on it marks them Attended in /admin → Leads.
+    window.CFA_TRACK.lead(data).then(function (join) {
+      if (join) data.webinar_link = join;
+      if (!C.ghlWebhookUrl) { console.warn("CFA: ghlWebhookUrl not set in config.js — lead not sent."); return go(); }
+      fetch(C.ghlWebhookUrl, {
+        method: "POST", mode: "no-cors",
+        body: new URLSearchParams(data) // form-encoded: works cross-origin without CORS preflight
+      }).then(go, go);
+    });
   });
 })();
 

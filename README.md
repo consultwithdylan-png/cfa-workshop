@@ -38,6 +38,7 @@ Every page load sends a tiny `view` signal, and a valid form submit sends `optin
 - No cookies and nothing personal is sent. The visitor's source (utm tags or referring site) is kept in `sessionStorage` for that tab only, so an opt-in is credited to the same source.
 - Tag links you post or run as ads with `?utm_source=facebook&utm_campaign=ad-name` to see them by name.
 - A valid form submit also sends a copy of the sign-up (name, email, phone only if they opted in to texts, workshop date, source) to `leadsUrl`, for the pipeline at **/admin → Leads**. GHL still gets every lead from the webhook as before.
+- **Personal join links:** that sign-up call replies with the person's own link (`learn.couchflippingacademy.com/join/<token>`), and the form sends it to GHL as `webinar_link` instead of the plain Zoom link. So every reminder using `{{contact.webinar_link}}` carries their personal link, and tapping it during the workshop marks them Attended in **/admin → Leads** before opening Zoom. If that call fails or takes over 3 seconds, the plain Zoom link is used and the sign-up still goes through. The Zoom link itself still comes from `config.js`.
 - Set `statsUrl: ""` or `leadsUrl: ""` to turn either off. The tracking code lives in the `cfa-academy` repo (`functions/api/track.js`).
 
 ## Workshop schedule (`config.js`)
@@ -56,7 +57,7 @@ The form asks for full name, email, phone, and an **optional, unchecked SMS cons
 - The fields are sent form-encoded to `ghlWebhookUrl`:
   - `full_name`, `first_name`, `last_name` (the name is split at the first space)
   - `email`, `phone`, `sms_consent` (`yes`/`no`), `source`, `page`
-  - `webinar_datetime` (`MM-DD-YYYY HH:MM` in the GHL account time zone), `webinar_iso`, `webinar_label`, `webinar_link`
+  - `webinar_datetime` (`MM-DD-YYYY HH:MM` in the GHL account time zone), `webinar_iso`, `webinar_label`, `webinar_link` (the person's personal join link, see Visit stats)
 
 GHL sub-account **"Couch Flipping Academy"**. Workflow **"CFA Workshop – Registrations"** (published):
 
