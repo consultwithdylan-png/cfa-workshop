@@ -16,6 +16,9 @@ window.CFA_TRACK = (function () {
     if (!url || !navigator.sendBeacon) return;
     try { navigator.sendBeacon(url, new Blob([JSON.stringify(obj)], { type: "text/plain" })); } catch (e) {}
   };
+  var cookie = function (k) { var m = document.cookie.match(new RegExp("(?:^|;\\s*)" + k + "=([^;]+)")); return m ? m[1] : ""; };
+  // Facebook click id from an ad click (?fbclid=) if the pixel hasn't stored it yet.
+  var fbcFromUrl = function () { try { var id = new URLSearchParams(location.search).get("fbclid"); return id ? "fb.1." + Date.now() + "." + id : ""; } catch (e) { return ""; } };
   var track = function (event) { send(C.statsUrl, { e: event, p: location.pathname, s: src.s, c: src.c, r: src.r }); };
   // Copy of a sign-up for the Leads pipeline (GHL still gets the lead from the form).
   // Resolves with the person's own join link (or "" if anything goes wrong, so the plain Zoom link is used).
@@ -23,7 +26,8 @@ window.CFA_TRACK = (function () {
   track.lead = function (d) {
     if (!C.leadsUrl || !window.fetch) return Promise.resolve("");
     var body = JSON.stringify({ name: d.full_name, email: d.email, phone: d.phone, sms_consent: d.sms_consent,
-      workshop_label: d.webinar_label, workshop_iso: d.webinar_iso, zoom: d.webinar_link, s: src.s, c: src.c, r: src.r });
+      workshop_label: d.webinar_label, workshop_iso: d.webinar_iso, zoom: d.webinar_link, s: src.s, c: src.c, r: src.r,
+      event_id: d._event_id || "", fbp: cookie("_fbp"), fbc: cookie("_fbc") || fbcFromUrl() });
     var timeout = new Promise(function (res) { setTimeout(function () { res(""); }, 3000); });
     var call = fetch(C.leadsUrl, { method: "POST", headers: { "Content-Type": "text/plain" }, body: body, keepalive: true })
       .then(function (r) { return r.json(); })
@@ -150,7 +154,8 @@ window.CFA_TRACK("view");
     msg.textContent = "";
     btn.disabled = true; btn.textContent = "Saving your seat…";
     window.CFA_TRACK("optin");
-    window.CFA_FB && window.CFA_FB("Lead", { content_name: "Free workshop", event_id: "lead-" + Date.now() },
+    var leadEventId = "lead-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+    window.CFA_FB && window.CFA_FB("Lead", { content_name: "Free workshop", event_id: leadEventId },
       { em: data.email.trim().toLowerCase(), fn: (data.first_name || "").toLowerCase(), ln: (data.last_name || "").toLowerCase() });
 
     var go = function () {
@@ -158,7 +163,7 @@ window.CFA_TRACK("view");
     };
     // Save the sign-up for the Leads pipeline first; it returns their personal join link, which goes to
     // GHL as webinar_link so the reminders carry it. A tap on it marks them Attended in /admin → Leads.
-    window.CFA_TRACK.lead(data).then(function (join) {
+    window.CFA_TRACK.lead(Object.assign({ _event_id: leadEventId }, data)).then(function (join) {
       if (join) data.webinar_link = join;
       if (!C.ghlWebhookUrl) { console.warn("CFA: ghlWebhookUrl not set in config.js — lead not sent."); return go(); }
       fetch(C.ghlWebhookUrl, {
