@@ -102,3 +102,10 @@ If you rename or add form fields, update the GHL workflow mapping too.
 - Testimonial videos are YouTube IDs on `data-id` attributes (`index.html` TESTIMONIALS section).
 - The footer has the earnings disclaimer and the LLC's name, address and phone. Keep them.
 - Earnings-type claims ($ amounts, testimonial numbers) should be reviewed before running paid ads.
+
+## Workshop chat links (/enroll, /call)
+Short links Dylan pastes in the Zoom chat during the pitch:
+- `couchflippingacademy.com/enroll` forwards to the $799 checkout (mid-pitch).
+- `couchflippingacademy.com/call` forwards to the book-a-call page (end of the workshop). While `links.call` is empty it goes to the home page.
+
+Change where they point in `config.js` → `links`. Each click is counted as a view of `/enroll` or `/call` (learn.couchflippingacademy.com/admin → Landing page → Pages). These don't count toward landing-page visitors or conversion rate. Files: `enroll.html`, `call.html`, `go.js`.

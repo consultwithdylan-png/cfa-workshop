@@ -25,6 +25,15 @@ window.CFA_CONFIG = {
   // GoHighLevel inbound webhook URL (Automation > Workflow > Inbound Webhook trigger).
   ghlWebhookUrl: "https://services.leadconnectorhq.com/hooks/1BTr0PfdShOJjKXWB7Ab/webhook-trigger/4488126d-6ea2-4080-b360-fb0549a64e36",
 
+  // Short links Dylan drops in the Zoom chat during the workshop. Each click is counted
+  // (admin → Landing page → Pages shows /enroll and /call), then forwards here.
+  //   couchflippingacademy.com/enroll -> checkout
+  //   couchflippingacademy.com/call   -> book a call (leave "" until it's ready; the link then goes to the home page)
+  links: {
+    enroll: "https://app.cope.com/products/prod_kEBGRSl8",
+    call: ""
+  },
+
   // Where people land after registering
   thankYouPage: "thank-you.html",
 
