@@ -31,7 +31,7 @@ window.CFA_CONFIG = {
   //   couchflippingacademy.com/call   -> book a call (leave "" until it's ready; the link then goes to the home page)
   links: {
     enroll: "https://app.cope.com/products/prod_kEBGRSl8",
-    call: ""
+    call: "https://api.leadconnectorhq.com/widget/bookings/bookwithcfa"
   },
 
   // Meta (Facebook) Pixel ID from Events Manager (a number, not secret). "" = off.
