@@ -106,7 +106,7 @@ If you rename or add form fields, update the GHL workflow mapping too.
 ## Workshop chat links (/enroll, /call)
 Short links Dylan pastes in the Zoom chat during the pitch:
 - `couchflippingacademy.com/enroll` forwards to the $799 checkout (mid-pitch).
-- `couchflippingacademy.com/call` is the book-a-call page (`call.html`, `call.js`): questions first (work, goal, hours, truck, experience, ready to invest, notes), saved to the course app (`applyUrl` → /admin → Leads, stage Booked a Call, and emailed to Dylan), then the GHL calendar from `links.call` with name/email/phone prefilled. Meta events: CallLinkClick on view, SubmitApplication on submit.
+- `couchflippingacademy.com/call` is the book-a-call page (`call.html`, `call.js`): questions first (work, goal, hours, truck, experience, ready to invest, notes), saved to the course app (`applyUrl`, also sent to GHL (`ghlCallWebhookUrl` → workflow "CFA Book-a-Call Answers": contact field Call Application, tag call-application, contact note) and → /admin → Leads, stage Booked a Call, and emailed to Dylan), then the GHL calendar from `links.call` with name/email/phone prefilled. Meta events: CallLinkClick on view, SubmitApplication on submit.
 
 Change where they point in `config.js` → `links`. Each click is counted as a view of `/enroll` or `/call` (learn.couchflippingacademy.com/admin → Landing page → Pages). These don't count toward landing-page visitors or conversion rate. Files: `enroll.html` + `go.js` (redirect), `call.html` + `call.js` (questions + calendar).
 

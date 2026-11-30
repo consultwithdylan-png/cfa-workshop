@@ -43,6 +43,16 @@
     var save = C.applyUrl && window.fetch
       ? fetch(C.applyUrl, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(d), keepalive: true }).catch(function () {})
       : Promise.resolve();
+    var A = d.answers, summary = [
+      "Work: " + A.work, "Goal: " + A.goal, "Hours/week: " + A.hours,
+      "Willing to rent a U-Haul trailer if no truck: " + A.truck, "Flipped or resold before: " + A.experience,
+      "Ready to invest in coaching if it's a fit: " + A.invest, "Notes: " + (A.notes || "—")].join("\n");
+    var ghl = C.ghlCallWebhookUrl && window.fetch
+      ? fetch(C.ghlCallWebhookUrl, { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams({
+          full_name: d.name, first_name: parts[0] || "", last_name: parts.slice(1).join(" "), email: d.email, phone: d.phone,
+          source: "book-a-call page", call_application: summary }) }).catch(function () {})
+      : Promise.resolve();
+    save = Promise.all([save, ghl]);
     var timeout = new Promise(function (r) { setTimeout(r, 3000); });
     Promise.race([save, timeout]).then(function () {
       var url = (C.links || {}).call;

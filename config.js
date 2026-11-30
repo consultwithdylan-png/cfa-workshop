@@ -39,6 +39,8 @@ window.CFA_CONFIG = {
 
   // Book-a-call answers (couchflippingacademy.com/call) are saved here and emailed to Dylan.
   applyUrl: "https://learn.couchflippingacademy.com/api/apply",
+  // ...and also sent to GHL (workflow "CFA Book-a-Call Answers") → contact field Call Application + tag call-application + a note.
+  ghlCallWebhookUrl: "https://services.leadconnectorhq.com/hooks/1BTr0PfdShOJjKXWB7Ab/webhook-trigger/2929074d-6102-4e30-8386-10c7b0f23824",
 
   // Where people land after registering
   thankYouPage: "thank-you.html",
