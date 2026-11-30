@@ -5,7 +5,7 @@
   var OPTS = {
     goal: ["Pay off debt", "Save more", "Extra income", "Replace my job"],
     hours: ["Under 5", "5–10", "10–20", "20+"],
-    truck: ["Yes", "Can borrow or rent one", "Not yet"],
+    truck: ["I already have a truck or trailer", "Yes, I'd rent one", "No"],
     experience: ["Yes", "A little", "No"],
     invest: ["Yes", "Maybe, want to learn more", "No"]
   };
