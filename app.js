@@ -150,6 +150,8 @@ window.CFA_TRACK("view");
     msg.textContent = "";
     btn.disabled = true; btn.textContent = "Saving your seat…";
     window.CFA_TRACK("optin");
+    window.CFA_FB && window.CFA_FB("Lead", { content_name: "Free workshop", event_id: "lead-" + Date.now() },
+      { em: data.email.trim().toLowerCase(), fn: (data.first_name || "").toLowerCase(), ln: (data.last_name || "").toLowerCase() });
 
     var go = function () {
       location.href = (C.thankYouPage || "thank-you.html") + "?name=" + encodeURIComponent(data.first_name);

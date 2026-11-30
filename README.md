@@ -115,3 +115,9 @@ Change where they point in `config.js` → `links`. Each click is counted as a v
 2. People already registered for the old time: update their GHL custom field **Webinar Date** (and Webinar Label) to the new session so their reminders reschedule, and update `leads.workshop_at` in the course app (cfa-academy D1) so their join link still counts attendance.
 3. Send them a "we moved to [new day/time], same link" email + SMS (Dylan approves the wording first).
 4. Change `schedule` in `config.js` (or add one-off sessions to `workshops`), commit, and check the live countdown.
+
+## Meta (Facebook) Pixel
+`pixel.js`, loaded on every page after `config.js`. Off until `metaPixelId` is set in `config.js`.
+- `PageView` on every page, `Lead` when the sign-up form submits (with hashed email + name for matching; phone is never sent, per the SMS consent terms), `InitiateCheckout` on /enroll, custom `CallLinkClick` on /call.
+- Lead carries an `event_id` so a server-side Conversions API copy can be de-duplicated later.
+- privacy.html mentions the pixel in Cookies & Tracking. The SMS sections are unchanged.

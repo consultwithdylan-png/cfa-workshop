@@ -34,6 +34,9 @@ window.CFA_CONFIG = {
     call: ""
   },
 
+  // Meta (Facebook) Pixel ID from Events Manager (a number, not secret). "" = off.
+  metaPixelId: "",
+
   // Where people land after registering
   thankYouPage: "thank-you.html",
 

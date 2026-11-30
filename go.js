@@ -13,5 +13,7 @@
   } catch (e) {}
   var a = document.getElementById("go");
   if (a) a.href = to;
-  location.replace(to);
+  var fb = !!window.fbq;
+  if (fb) window.CFA_FB(name === "enroll" ? "InitiateCheckout" : "CallLinkClick", { content_name: name });
+  setTimeout(function () { location.replace(to); }, fb ? 500 : 0);
 })();
