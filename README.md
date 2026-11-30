@@ -43,7 +43,7 @@ Every page load sends a tiny `view` signal, and a valid form submit sends `optin
 
 ## Workshop schedule (`config.js`)
 
-- Every **Saturday at 8:00 PM Eastern**, 2 hours, same recurring Zoom link every week.
+- Every **Saturday at 6:00 PM Eastern**, 2 hours, same recurring Zoom link every week.
 - The page always shows the next upcoming session. It rolls forward on its own 2 hours after each start, and handles EST/EDT automatically.
 - To skip a week, add the date to `schedule.skip`, e.g. `["2026-11-28"]`.
 - For a one-off extra session, add it to `workshops`, e.g. `{ start: "2026-12-03T19:00:00-05:00", zoom: "..." }`.

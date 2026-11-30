@@ -4,7 +4,7 @@ window.CFA_CONFIG = {
   // upcoming session (a session counts as over 2 hours after it starts).
   schedule: {
     weekday: "Saturday",   // Sunday ... Saturday
-    time: "20:00",         // 24-hour clock, Eastern time
+    time: "18:00",         // 24-hour clock, Eastern time
     zoom: "https://us06web.zoom.us/j/89514257607?pwd=wRS4Er2rbsJDrdFR6qlPgX6HvL8UIj.1",
     skip: []               // weeks you're off, e.g. ["2026-11-28"]
   },
