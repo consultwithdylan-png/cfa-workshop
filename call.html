@@ -1,17 +1,66 @@
 <!doctype html>
-<html lang="en" data-go="call">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Couch Flipping Academy</title>
+<title>Book a Call | Couch Flipping Academy</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#040a1f">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#040a1f;color:#fff;font:600 18px/1.4 system-ui,-apple-system,sans-serif;text-align:center;padding:24px}a{color:#3b8bff}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .call-wrap{max-width:720px;margin:0 auto;padding:28px 16px 60px}
+  .call-wrap h1{font:400 46px/1 "Bebas Neue",sans-serif;letter-spacing:.02em;margin:8px 0 10px;text-align:center}
+  .call-wrap .lead{color:var(--muted);text-align:center;margin:0 auto 22px;max-width:560px}
+  .steps{display:flex;justify-content:center;gap:10px;margin:0 0 18px;font:600 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .steps .on{color:var(--blue-2)}
+  .q{margin-bottom:16px}
+  .q > label{margin-bottom:8px}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opt{position:relative}
+  .opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+  .opt span{display:inline-block;padding:11px 14px;border:1.5px solid rgba(120,180,255,.35);border-radius:10px;background:rgba(4,10,31,.6);cursor:pointer;font-size:15px}
+  .opt input:checked + span{border-color:var(--blue-2);background:rgba(31,139,255,.25);box-shadow:0 0 0 3px rgba(56,182,255,.2)}
+  .opt input:focus-visible + span{outline:2px solid var(--blue-2)}
+  textarea{width:100%;font:inherit;padding:13px 14px;border:1.5px solid rgba(120,180,255,.35);border-radius:10px;background:rgba(4,10,31,.6);color:#fff;resize:vertical}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  @media (max-width:560px){.two{grid-template-columns:1fr}.call-wrap h1{font-size:38px}}
+  #cal{display:none}
+  #cal iframe{width:100%;min-height:900px;border:0;border-radius:12px;background:#fff}
+</style>
 </head>
 <body>
-<p>Taking you to book your call&hellip;<br><a id="go" href="/">Tap here if nothing happens</a></p>
+<div class="call-wrap">
+  <img class="logo" src="https://assets.cdn.filesafe.space/1BTr0PfdShOJjKXWB7Ab/media/68dbce9fb114c4dc3990479c.png" alt="Couch Flipping Academy" style="display:block;margin:0 auto;max-width:220px">
+  <h1>Book your call with Dylan</h1>
+  <p class="lead">Answer a few quick questions so I can make the most of our time, then pick a time that works for you.</p>
+  <div class="steps"><span id="s1" class="on">1 · Questions</span><span>→</span><span id="s2">2 · Pick a time</span></div>
+
+  <form class="panel lit" id="apply" novalidate>
+    <div class="two">
+      <div><label for="name">Full name</label><input id="name" autocomplete="name" required></div>
+      <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
+    </div>
+    <label for="phone">Phone <span style="text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)">(so I can call you)</span></label>
+    <input id="phone" type="tel" autocomplete="tel" required>
+
+    <div class="q"><label for="work">What do you do for work right now?</label><input id="work" maxlength="600"></div>
+    <div class="q"><label>What's your main goal with couch flipping?</label><div class="opts" data-q="goal"></div></div>
+    <div class="q"><label>How many hours a week could you put into this?</label><div class="opts" data-q="hours"></div></div>
+    <div class="q"><label>Do you have a truck or trailer, or a way to get one?</label><div class="opts" data-q="truck"></div></div>
+    <div class="q"><label>Have you flipped or resold anything before?</label><div class="opts" data-q="experience"></div></div>
+    <div class="q"><label>If it's a good fit, are you ready to invest in coaching to get there faster?</label><div class="opts" data-q="invest"></div></div>
+    <div class="q"><label for="notes">Anything you want me to know before we talk?</label><textarea id="notes" rows="3" maxlength="600"></textarea></div>
+
+    <button class="btn" type="submit">Next: Pick a Time</button>
+    <p class="form-msg" aria-live="polite"></p>
+  </form>
+
+  <div id="cal"><iframe title="Book a call" loading="lazy"></iframe></div>
+</div>
 <script src="config.js"></script>
 <script src="pixel.js"></script>
-<script src="go.js"></script>
+<script src="call.js"></script>
 </body>
 </html>

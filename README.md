@@ -106,9 +106,9 @@ If you rename or add form fields, update the GHL workflow mapping too.
 ## Workshop chat links (/enroll, /call)
 Short links Dylan pastes in the Zoom chat during the pitch:
 - `couchflippingacademy.com/enroll` forwards to the $799 checkout (mid-pitch).
-- `couchflippingacademy.com/call` forwards to the book-a-call page (end of the workshop). While `links.call` is empty it goes to the home page.
+- `couchflippingacademy.com/call` is the book-a-call page (`call.html`, `call.js`): questions first (work, goal, hours, truck, experience, ready to invest, notes), saved to the course app (`applyUrl` → /admin → Leads, stage Booked a Call, and emailed to Dylan), then the GHL calendar from `links.call` with name/email/phone prefilled. Meta events: CallLinkClick on view, SubmitApplication on submit.
 
-Change where they point in `config.js` → `links`. Each click is counted as a view of `/enroll` or `/call` (learn.couchflippingacademy.com/admin → Landing page → Pages). These don't count toward landing-page visitors or conversion rate. Files: `enroll.html`, `call.html`, `go.js`.
+Change where they point in `config.js` → `links`. Each click is counted as a view of `/enroll` or `/call` (learn.couchflippingacademy.com/admin → Landing page → Pages). These don't count toward landing-page visitors or conversion rate. Files: `enroll.html` + `go.js` (redirect), `call.html` + `call.js` (questions + calendar).
 
 ## Changing the workshop day/time (checklist)
 1. Edit the recurring Zoom meeting ("Free Couch Flipping Training – Couch Flipping Academy", ID 895 1425 7607) to the new day/time. Editing keeps the same link.

@@ -16,7 +16,7 @@
   window.CFA_FB = function (event, params, match) {
     try {
       if (match) fbq("init", id, match);
-      var std = /^(Lead|InitiateCheckout|Purchase|ViewContent|Schedule|CompleteRegistration|Contact)$/.test(event);
+      var std = /^(Lead|InitiateCheckout|Purchase|ViewContent|Schedule|CompleteRegistration|Contact|SubmitApplication)$/.test(event);
       fbq(std ? "track" : "trackCustom", event, params || {}, { eventID: (params && params.event_id) || undefined });
     } catch (e) {}
   };

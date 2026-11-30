@@ -37,6 +37,9 @@ window.CFA_CONFIG = {
   // Meta (Facebook) Pixel ID from Events Manager (a number, not secret). "" = off.
   metaPixelId: "1820728155877075",
 
+  // Book-a-call answers (couchflippingacademy.com/call) are saved here and emailed to Dylan.
+  applyUrl: "https://learn.couchflippingacademy.com/api/apply",
+
   // Where people land after registering
   thankYouPage: "thank-you.html",
 
