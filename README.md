@@ -109,3 +109,9 @@ Short links Dylan pastes in the Zoom chat during the pitch:
 - `couchflippingacademy.com/call` forwards to the book-a-call page (end of the workshop). While `links.call` is empty it goes to the home page.
 
 Change where they point in `config.js` → `links`. Each click is counted as a view of `/enroll` or `/call` (learn.couchflippingacademy.com/admin → Landing page → Pages). These don't count toward landing-page visitors or conversion rate. Files: `enroll.html`, `call.html`, `go.js`.
+
+## Changing the workshop day/time (checklist)
+1. Edit the recurring Zoom meeting ("Free Couch Flipping Training – Couch Flipping Academy", ID 895 1425 7607) to the new day/time. Editing keeps the same link.
+2. People already registered for the old time: update their GHL custom field **Webinar Date** (and Webinar Label) to the new session so their reminders reschedule, and update `leads.workshop_at` in the course app (cfa-academy D1) so their join link still counts attendance.
+3. Send them a "we moved to [new day/time], same link" email + SMS (Dylan approves the wording first).
+4. Change `schedule` in `config.js` (or add one-off sessions to `workshops`), commit, and check the live countdown.
