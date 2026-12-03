@@ -164,8 +164,17 @@ window.CFA_TRACK("view");
       msg.textContent = "Want a text with your link? Check the box above. Or tap the button again to register without texts.";
       return;
     }
+    // Already registered for this same workshop from this browser? Skip re-sending (it re-fires
+    // the confirmation email/text and Dylan's alert) and go straight to the thank-you page.
+    var regKey = "cfa_reg", prev = null, emailKey = data.email.toLowerCase();
+    try { prev = JSON.parse(localStorage.getItem(regKey) || "null"); } catch (err) {}
+    if (prev && prev.email === emailKey && prev.iso === data.webinar_iso && data.webinar_iso) {
+      location.href = (C.thankYouPage || "thank-you.html") + "?name=" + encodeURIComponent(data.first_name);
+      return;
+    }
     msg.textContent = "";
     btn.disabled = true; btn.textContent = "Saving your seat…";
+    try { localStorage.setItem(regKey, JSON.stringify({ email: emailKey, iso: data.webinar_iso })); } catch (err) {}
     window.CFA_TRACK("optin");
     var leadEventId = "lead-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
     window.CFA_FB && window.CFA_FB("Lead", { content_name: "Free workshop", event_id: leadEventId },
