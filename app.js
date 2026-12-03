@@ -127,6 +127,10 @@ window.CFA_TRACK("view");
   // Registration form -> GoHighLevel inbound webhook
   var form = document.getElementById("register");
   if (!form) return;
+  if (form.sms_consent) form.sms_consent.addEventListener("change", function () {
+    var l = form.querySelector(".sms-ok"); if (l) l.classList.remove("nudge");
+    if (form.sms_consent.checked) { var m = form.querySelector(".form-msg"); if (m) m.textContent = ""; }
+  });
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var msg = form.querySelector(".form-msg");
@@ -149,6 +153,15 @@ window.CFA_TRACK("view");
     };
     if (!data.first_name || !/^\S+@\S+\.\S+$/.test(data.email)) {
       msg.textContent = "Please add your name and a valid email.";
+      return;
+    }
+    // Typed a phone but left the text box unchecked? Ask once, then let them through.
+    // The box stays optional and unchecked (A2P): a second tap on the button registers without it.
+    var smsBox = form.sms_consent, smsLabel = form.querySelector(".sms-ok");
+    if (smsBox && !smsBox.checked && form.phone.value.replace(/\D/g, "").length >= 10 && !form._smsAsked) {
+      form._smsAsked = true;
+      if (smsLabel) { smsLabel.classList.add("nudge"); smsLabel.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      msg.textContent = "Want a text with your link? Check the box above. Or tap the button again to register without texts.";
       return;
     }
     msg.textContent = "";
