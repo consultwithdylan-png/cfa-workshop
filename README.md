@@ -54,7 +54,7 @@ Every page load sends a tiny `view` signal, and a valid form submit sends `optin
 The form asks for full name, email, phone, and an **optional, unchecked SMS consent checkbox**.
 
 - The phone number is only sent when the SMS box is checked. This is required for A2P compliance; keep it that way.
-- Repeat sign-ups: the browser remembers the email + workshop it registered. Submitting the same email for the same workshop again skips GHL and /api/lead (no repeat confirmation or alert) and goes straight to the thank-you page. A different email or a later workshop goes through.
+- Repeat sign-ups: `/api/lead` replies `dup: true` when that email is already registered for the same workshop (any device), and the page then skips the GHL webhook (no second reminder sequence or alert). The browser also remembers the email + workshop it registered. Submitting the same email for the same workshop again skips GHL and /api/lead (no repeat confirmation or alert) and goes straight to the thank-you page. A different email or a later workshop goes through.
 - If someone types a phone but leaves the box unchecked, the first submit highlights the box and asks once ("tap again to register without texts"). The second submit goes through. The box stays optional and unchecked.
 - The fields are sent form-encoded to `ghlWebhookUrl`:
   - `full_name`, `first_name`, `last_name` (the name is split at the first space)

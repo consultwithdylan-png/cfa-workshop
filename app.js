@@ -31,7 +31,7 @@ window.CFA_TRACK = (function () {
     var timeout = new Promise(function (res) { setTimeout(function () { res(""); }, 3000); });
     var call = fetch(C.leadsUrl, { method: "POST", headers: { "Content-Type": "text/plain" }, body: body, keepalive: true })
       .then(function (r) { return r.json(); })
-      .then(function (j) { return (j && /^https:\/\/learn\.couchflippingacademy\.com\/join\//.test(j.join)) ? j.join : ""; })
+      .then(function (j) { track.dup = !!(j && j.dup); return (j && /^https:\/\/learn\.couchflippingacademy\.com\/join\//.test(j.join)) ? j.join : ""; })
       .catch(function () { return ""; });
     return Promise.race([call, timeout]);
   };
@@ -187,6 +187,9 @@ window.CFA_TRACK("view");
     // GHL as webinar_link so the reminders carry it. A tap on it marks them Attended in /admin → Leads.
     window.CFA_TRACK.lead(Object.assign({ _event_id: leadEventId }, data)).then(function (join) {
       if (join) data.webinar_link = join;
+      // Already registered for this workshop (any device)? Don't send GHL a second webhook:
+      // that would start a second reminder sequence and a second alert.
+      if (window.CFA_TRACK.dup) return go();
       if (!C.ghlWebhookUrl) { console.warn("CFA: ghlWebhookUrl not set in config.js — lead not sent."); return go(); }
       fetch(C.ghlWebhookUrl, {
         method: "POST", mode: "no-cors",
