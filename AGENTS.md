@@ -1,5 +1,7 @@
 # Notes for AI assistants
 
+> **Big picture:** Dylan's HQ repo `consultwithdylan-png/dylan-hq` (private) has the cross-project handoff, registry and context. Read its `handoff.md` first if you can reach it, and update it when you finish.
+
 Read `README.md` first. It's the full handoff: how the site deploys, every file, the GoHighLevel lead flow, SMS/A2P rules, and the brand styles.
 
 Ground rules:
