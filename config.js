@@ -61,8 +61,8 @@ window.CFA_CONFIG = {
   evergreen: {
     videoId: "keQQlF2gw3I",      // YouTube (unlisted) "Couch Flipping Academy Workshop Replay", 1:24:12
     videoSecs: 5052,              // keep in sync with EG_VIDEO_SECS in cfa-academy functions/_eg.js
-    everyMinutes: 15,             // a session starts every 15 minutes...
-    dayStart: 8, dayEnd: 22,      // ...between 8 AM and 10 PM in the visitor's own time zone
+    everyMinutes: 15,             // a session starts every 15 minutes, around the clock
+    primeTimes: ["12:00", "19:00"], // besides the next session, the form offers the next noon / 7 PM (visitor's time zone)
     slotsShown: 3,                // how many start times the form offers
     api: "https://learn.couchflippingacademy.com/api/eg/",
     // Pop-up offers in the room (seconds into the video). Both show together when the enroll link drops (1:12:45).

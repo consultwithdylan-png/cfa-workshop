@@ -18,7 +18,7 @@ This is the registration page for the free weekly couch-flipping workshop (a web
 
 ## Evergreen training (added 2026-12-06)
 
-A second funnel beside the live Saturday workshop: **/training** (sign-up, pick a start time; one every 15 min, 8 AM–10 PM visitor's time) → **/room?t=<personal token>** (the replay plays in sync like it's live: no controls, late joiners join at the live point, scripted chat from `room-chat.js` plus real attendee chat (live to the same session, replayed later; hide in admin), simulated viewer count, Enroll/Book-a-call offers pop up at 1:12:45 / 1:22:10, "Ask Dylan" questions get emailed to Dylan).
+A second funnel beside the live Saturday workshop: **/training** (sign-up, pick a start time; one every 15 min around the clock; the form offers the next session plus the next noon and 7 PM in the visitor's time, `evergreen.primeTimes`) → **/room?t=<personal token>** (the replay plays in sync like it's live: no controls, late joiners join at the live point, scripted chat from `room-chat.js` plus real attendee chat (live to the same session, replayed later; hide in admin), simulated viewer count, Enroll/Book-a-call offers pop up at 1:12:45 / 1:22:10, "Ask Dylan" questions get emailed to Dylan).
 Files: `training.html`, `evergreen.js`, `room.html`, `room.js`, `room-chat.js`; settings in `config.js` → `evergreen`. Backend + tracking live in cfa-academy (`/api/eg/*`); stats at learn.couchflippingacademy.com/admin → **Evergreen** (who watched, how far, drop-off by minute, clicks).
 GHL: evergreen sign-ups are only sent to GHL when `evergreen.ghlWebhookUrl` is set (needs its own workflow, not the Saturday one).
 

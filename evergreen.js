@@ -11,14 +11,19 @@
   var tzEl = document.getElementById("egTz");
   if (tzEl) { try { tzEl.textContent = new Intl.DateTimeFormat("en-US", { timeZoneName: "short" }).formatToParts(new Date()).filter(function (p) { return p.type === "timeZoneName"; })[0].value; } catch (e) {} }
 
-  // Next start times: every N minutes, only between dayStart and dayEnd local time, at least 2 minutes away.
+  // Start times offered: the next session (one starts every N minutes, around the clock, so there's always one
+  // within 15 minutes, even late at night), plus the next "prime" times (config primeTimes, e.g. noon and 7 PM)
+  // at least an hour later, for people who'd rather watch at a better time.
   function slots() {
-    var out = [], t = Math.ceil((Date.now() + 2 * 60e3) / every) * every, guard = 0;
-    while (out.length < (E.slotsShown || 3) && guard++ < 2000) {
-      var h = new Date(t).getHours();
-      if (h >= (E.dayStart || 8) && h < (E.dayEnd || 22)) out.push(t);
-      t += every;
-    }
+    var first = Math.ceil((Date.now() + 2 * 60e3) / every) * every, out = [first];
+    var primes = (E.primeTimes || ["12:00", "19:00"]).map(function (x) { var p = x.split(":"); return [+p[0], +(p[1] || 0)]; });
+    var cand = [];
+    for (var dd = 0; dd < 3; dd++) primes.forEach(function (p) {
+      var d = new Date(first); d.setDate(d.getDate() + dd); d.setHours(p[0], p[1], 0, 0);
+      if (d.getTime() >= first + 60 * 60e3) cand.push(d.getTime());
+    });
+    cand.sort(function (a, b) { return a - b; });
+    for (var i = 0; i < cand.length && out.length < (E.slotsShown || 3); i++) if (out.indexOf(cand[i]) < 0) out.push(cand[i]);
     return out;
   }
   function label(t) {
