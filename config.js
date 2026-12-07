@@ -65,10 +65,10 @@ window.CFA_CONFIG = {
     dayStart: 8, dayEnd: 22,      // ...between 8 AM and 10 PM in the visitor's own time zone
     slotsShown: 3,                // how many start times the form offers
     api: "https://learn.couchflippingacademy.com/api/eg/",
-    // Pop-up offers in the room (seconds into the video). Matches the slides in the replay.
+    // Pop-up offers in the room (seconds into the video). Both show together when the enroll link drops (1:12:45).
     offers: [
       { at: 4365, kind: "enroll", title: "Join Couch Flipping Academy", text: "The full program, 1 year of community and coaching, plus every bonus from the training.", price: "$799", button: "Enroll Now", url: "https://www.couchflippingacademy.com/enroll" },
-      { at: 4930, kind: "call", title: "Have questions? Book a call", text: "Not sure yet? Grab a quick call and we'll see if it's a fit for you.", button: "Book a Call", url: "https://www.couchflippingacademy.com/call" }
+      { at: 4365, kind: "call", title: "Questions first? Book a call with Dylan", text: "Talk it through with Dylan before you sign up. Grab a quick call and see if it's a fit for you.", button: "Book a Call", url: "https://www.couchflippingacademy.com/call" }
     ],
     // Simulated "watching" count shown in the room (Dylan's call, 2026-12-06).
     viewers: { start: 38, peak: 120 },
