@@ -209,7 +209,7 @@
       }).catch(function (err) { addMsg({ n: "Dylan's Team", t: err.message || "That didn’t send. Try again.", r: "h" }); });
       return;
     }
-    var mine = addMsg({ n: (S.first || "You"), t: q }, "chat");
+    var mine = addMsg({ n: (S.display || S.first || "You"), t: q }, "chat");
     post("chat", { t: token, body: q, pos: pos }).then(function (j) { if (j.id) seenLive[j.id] = 1; }).catch(function (err) {
       if (mine) mine.classList.add("failed");
       addMsg({ n: "Dylan's Team", t: err.message || "That didn’t send. Try again.", r: "h" });
