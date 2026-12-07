@@ -53,5 +53,27 @@ window.CFA_CONFIG = {
   // A copy of each sign-up (name, email, phone if they agreed to texts, workshop date) goes here
   // for the pipeline at learn.couchflippingacademy.com/admin → Leads. GHL still gets every lead.
   // Set to "" to turn it off.
-  leadsUrl: "https://learn.couchflippingacademy.com/api/lead"
+  leadsUrl: "https://learn.couchflippingacademy.com/api/lead",
+
+  // ===== Evergreen (automated) training =====
+  // Sign-up page: couchflippingacademy.com/training → watch room: couchflippingacademy.com/room?t=<personal token>.
+  // Stats, who watched and how far: learn.couchflippingacademy.com/admin → Evergreen.
+  evergreen: {
+    videoId: "keQQlF2gw3I",      // YouTube (unlisted) "Couch Flipping Academy Workshop Replay", 1:24:12
+    videoSecs: 5052,              // keep in sync with EG_VIDEO_SECS in cfa-academy functions/_eg.js
+    everyMinutes: 15,             // a session starts every 15 minutes...
+    dayStart: 8, dayEnd: 22,      // ...between 8 AM and 10 PM in the visitor's own time zone
+    slotsShown: 3,                // how many start times the form offers
+    api: "https://learn.couchflippingacademy.com/api/eg/",
+    // Pop-up offers in the room (seconds into the video). Matches the slides in the replay.
+    offers: [
+      { at: 4365, kind: "enroll", title: "Join Couch Flipping Academy", text: "The full program, 1 year of community and coaching, plus every bonus from the training.", price: "$799", button: "Enroll Now", url: "https://www.couchflippingacademy.com/enroll" },
+      { at: 4930, kind: "call", title: "Have questions? Book a call", text: "Not sure yet? Grab a quick call and we'll see if it's a fit for you.", button: "Book a Call", url: "https://www.couchflippingacademy.com/call" }
+    ],
+    // Simulated "watching" count shown in the room (Dylan's call, 2026-12-06).
+    viewers: { start: 38, peak: 120 },
+    // GHL inbound webhook for evergreen reminders (separate workflow from the Saturday workshop).
+    // "" = not connected yet; sign-ups are still saved in /admin → Evergreen.
+    ghlWebhookUrl: ""
+  }
 };

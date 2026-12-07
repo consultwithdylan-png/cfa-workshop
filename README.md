@@ -16,6 +16,12 @@ This is the registration page for the free weekly couch-flipping workshop (a web
 3. `www.couchflippingacademy.com` is a CNAME to `cfa-workshop.pages.dev`. The root domain redirects to `www` (set in GHL).
 4. The registration form POSTs to a GHL Inbound Webhook, then sends the visitor to `thank-you.html`.
 
+## Evergreen training (added 2026-12-06)
+
+A second funnel beside the live Saturday workshop: **/training** (sign-up, pick a start time; one every 15 min, 8 AM–10 PM visitor's time) → **/room?t=<personal token>** (the replay plays in sync like it's live: no controls, late joiners join at the live point, scripted chat from `room-chat.js`, simulated viewer count, Enroll/Book-a-call offers pop up at 1:12:45 / 1:22:10, "Ask Dylan" questions get emailed to Dylan).
+Files: `training.html`, `evergreen.js`, `room.html`, `room.js`, `room-chat.js`; settings in `config.js` → `evergreen`. Backend + tracking live in cfa-academy (`/api/eg/*`); stats at learn.couchflippingacademy.com/admin → **Evergreen** (who watched, how far, drop-off by minute, clicks).
+GHL: evergreen sign-ups are only sent to GHL when `evergreen.ghlWebhookUrl` is set (needs its own workflow, not the Saturday one).
+
 ## Files
 
 | File | What it is |

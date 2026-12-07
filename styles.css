@@ -329,3 +329,91 @@ footer .bottom{text-align:center;margin-top:24px}
 .learn li b{flex:0 0 34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--blue-2);color:#fff;font:400 20px/1 "Bebas Neue",sans-serif;box-shadow:0 0 14px rgba(56,182,255,.45)}
 .learn li strong{color:var(--cyan)}
 @media(max-width:600px){.learn{padding:16px}.learn li{font-size:16px}}
+
+/* ===== Evergreen training: time picker (training.html) ===== */
+.eg-slots{display:grid;gap:8px;margin:0 0 16px}
+.eg-slot{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:rgba(4,10,31,.6);color:#fff;cursor:pointer;text-align:left;font:600 16px/1.2 Inter,sans-serif}
+.eg-slot b{font:400 24px/1 "Bebas Neue",sans-serif;letter-spacing:.04em}
+.eg-slot small{font-size:12px;color:var(--cyan);white-space:nowrap}
+.eg-slot.on{border-color:var(--blue-2);background:linear-gradient(180deg,rgba(56,182,255,.28),rgba(15,107,255,.22));box-shadow:0 0 18px -4px rgba(56,182,255,.8)}
+.eg-slot.on::after{content:"✓";font:700 16px/1 Inter,sans-serif;color:var(--cyan);margin-left:auto}
+.eg-slot.on small{margin-left:auto}
+
+/* ===== Evergreen watch room (room.html) ===== */
+.room-page{min-height:100vh;background:radial-gradient(900px 420px at 85% 0%,rgba(31,139,255,.25),transparent 60%),linear-gradient(180deg,var(--navy-1),var(--navy-0))}
+.room-top{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid rgba(80,160,255,.25);position:relative}
+.room-top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,var(--blue),var(--cyan),var(--blue),transparent);box-shadow:0 0 16px var(--blue)}
+.room-logo{height:28px;width:auto}
+.room-title{font:400 22px/1 "Bebas Neue",sans-serif;letter-spacing:.04em;text-transform:uppercase;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room-live{display:flex;align-items:center;gap:6px;font:600 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.12em;color:#fff;background:rgba(255,59,59,.15);border:1px solid rgba(255,59,59,.6);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.room-live[hidden]{display:none}
+.room-live .dot,.pbar-live .dot{width:8px;height:8px;border-radius:50%;background:#ff3b3b;animation:livedot 1.2s ease-in-out infinite}
+.room-count{color:var(--muted);letter-spacing:.04em}
+.room-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;max-width:1280px;margin:0 auto;padding:20px}
+.stage{position:relative;display:grid;aspect-ratio:16/9;border-radius:14px;background:#000;border:1.5px solid var(--line);box-shadow:0 20px 50px -20px rgba(31,139,255,.55)}
+.stage-msg{position:relative;grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:3;
+  background:radial-gradient(600px 300px at 50% 0%,rgba(31,139,255,.3),transparent 70%),linear-gradient(180deg,var(--navy-2),var(--navy-0))}
+.stage-msg[hidden]{display:none}
+.stage-msg h2{font-size:clamp(28px,4vw,46px);margin-bottom:12px}
+.stage-msg .kicker{margin-bottom:10px}
+.stage-msg .countdown{margin:4px 0 12px;width:min(100%,360px)}
+.stage-msg p{margin:0 0 8px}
+.small-p{font-size:14px}
+.join-btn{font-size:30px}
+.cal-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.btn.sm-btn{width:auto;font-size:18px;padding:10px 16px;border-radius:10px}
+.btn.ghost{background:rgba(4,10,31,.6);border:1.5px solid var(--blue-2);box-shadow:none}
+.linkbtn{background:none;border:0;color:var(--blue-2);text-decoration:underline;cursor:pointer;font:600 14px Inter,sans-serif;margin-top:10px}
+.empty-spin{width:36px;height:36px;border-radius:50%;border:3px solid rgba(56,182,255,.25);border-top-color:var(--blue-2);animation:spin 1s linear infinite;margin-bottom:10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.player-wrap{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.stage-msg{border-radius:inherit}
+.room-main{padding:0;overflow:visible}
+.player-wrap[hidden]{display:none}
+.player-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player-shield{position:absolute;inset:0 0 44px 0;z-index:2}
+.player-bar{position:absolute;left:0;right:0;bottom:0;height:44px;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 10px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.pbtn{background:rgba(4,10,31,.7);border:1px solid var(--line);color:#fff;border-radius:8px;width:38px;height:32px;font-size:16px;cursor:pointer}
+.pbar-live{display:flex;align-items:center;gap:6px;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em}
+.player-wrap:fullscreen,.player-wrap:-webkit-full-screen{background:#000}
+.host-row{display:flex;align-items:center;gap:12px;margin:14px 2px}
+.host-av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#38b6ff,#0f6bff);font:400 20px/1 "Bebas Neue",sans-serif}
+.host-row small{display:block;color:var(--muted);font-size:13px}
+.offer{display:flex;align-items:center;gap:20px;margin-top:14px;padding:20px;animation:offerIn .5s ease-out}
+.offer h3{margin-bottom:4px}
+.offer p{margin:0;color:#dbe6ff;font-size:15px}
+.offer-txt{flex:1}
+.offer-price{font:400 40px/1 "Bebas Neue",sans-serif;color:var(--cyan);margin-top:6px}
+.offer .btn{width:auto;flex:none;font-size:26px;padding:16px 28px}
+@keyframes offerIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.room-side{display:flex;flex-direction:column;padding:0;height:calc(100vh - 120px);max-height:760px;position:sticky;top:20px}
+.chat-head{padding:14px 16px;border-bottom:1px solid var(--line)}
+.chat-head b{font:400 22px/1 "Bebas Neue",sans-serif;letter-spacing:.04em;display:block}
+.chat-head small{color:var(--muted);font-size:12px}
+.chat-list{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.msg{font-size:14px;line-height:1.4;animation:offerIn .3s ease-out}
+.msg b{display:block;font-size:12.5px;color:var(--cyan);font-weight:700}
+.msg.host b{color:#ffd166}
+.msg.mine b{color:#fff}
+.msg .tag{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--navy-0);background:var(--blue-2);border-radius:4px;padding:1px 5px;margin-left:4px;vertical-align:1px}
+.msg.host .tag{background:#ffd166}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-width:0;font-size:16px;padding:12px;border-radius:10px;border:1px solid var(--line);background:rgba(4,10,31,.7);color:#fff}
+.chat-form button{width:48px;border:0;border-radius:10px;background:linear-gradient(180deg,#38b6ff,#0f6bff);color:#fff;font-size:18px;cursor:pointer}
+.room-fine{text-align:center;font-size:12px;color:var(--muted);padding:10px 20px 24px}
+.room-fine a{color:var(--muted)}
+@media (max-width:900px){
+  .room-grid{grid-template-columns:1fr;padding:0 0 12px;gap:0}
+  .stage{border-radius:0;border-left:0;border-right:0}
+  .room-main{padding:0}
+  .host-row,#offers{margin-left:14px;margin-right:14px}
+  .room-side{position:static;height:380px;margin:14px;border-radius:14px}
+  .offer{flex-direction:column;align-items:stretch;text-align:left}
+  .offer .btn{width:100%}
+  .room-top{padding:10px 14px}.room-logo{height:22px}.room-title{visibility:hidden}
+  .stage-msg h2{font-size:28px}.stage-msg .kicker{font-size:12px}
+  .stage-msg .countdown b{font-size:30px}
+}
+
+.eg-jump{display:none}
+@media (max-width:860px){.eg-jump{display:block;margin:6px 0 4px}}

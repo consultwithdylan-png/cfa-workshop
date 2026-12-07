@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Free Couch Flipping Training | Couch Flipping Academy</title>
+<meta name="theme-color" content="#040a1f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071334'/%3E%3Cpath d='M14 38v-8a5 5 0 0 1 10 0v3h16v-3a5 5 0 0 1 10 0v8a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z' fill='%2338b6ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="room-page">
+
+<header class="room-top">
+  <img class="room-logo" src="https://assets.cdn.filesafe.space/1BTr0PfdShOJjKXWB7Ab/media/68dbce9fb114c4dc3990479c.png" alt="Couch Flipping Academy">
+  <div class="room-title">Free Couch Flipping Training</div>
+  <div class="room-live" id="liveTag" hidden><span class="dot"></span>LIVE <span class="room-count" id="viewers"></span></div>
+</header>
+
+<main class="room-grid">
+  <section class="room-main">
+    <div class="stage" id="stage">
+      <div class="stage-msg" id="stageMsg"><div class="empty-spin"></div></div>
+      <div class="player-wrap" id="playerWrap" hidden>
+        <div id="ytPlayer"></div>
+        <div class="player-shield" id="shield" aria-hidden="true"></div>
+        <div class="player-bar">
+          <button type="button" class="pbtn" id="muteBtn" aria-label="Sound">🔊</button>
+          <span class="pbar-live"><span class="dot"></span>LIVE</span>
+          <button type="button" class="pbtn" id="fsBtn" aria-label="Full screen">⛶</button>
+        </div>
+      </div>
+    </div>
+    <div class="host-row">
+      <div class="host-av">DP</div>
+      <div><b>Dylan Pabia</b><small>Founder, Couch Flipping Academy</small></div>
+    </div>
+    <div id="offers"></div>
+  </section>
+
+  <aside class="room-side panel">
+    <div class="chat-head"><b>Live chat</b><small>Questions go privately to Dylan</small></div>
+    <div class="chat-list" id="chat" aria-live="polite"></div>
+    <form class="chat-form" id="askForm">
+      <input id="askInput" maxlength="800" placeholder="Ask Dylan a question…" autocomplete="off">
+      <button type="submit" aria-label="Send">➤</button>
+    </form>
+  </aside>
+</main>
+
+<p class="room-fine">Couch Flipping Academy LLC · <a href="/privacy">Privacy</a> · <a href="/tos">Terms</a> · Results vary and are not typical. See our <a href="/training#egRegister">full disclaimer</a>.</p>
+
+<script src="config.js"></script>
+<script src="pixel.js"></script>
+<script src="room-chat.js"></script>
+<script src="room.js"></script>
+</body>
+</html>

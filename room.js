@@ -1,0 +1,188 @@
+// Evergreen watch room (room.html?t=<token>). Plays the replay in sync like a live event:
+// everyone in the same session sees the same moment, late joiners jump in at the live point, no skipping.
+// Reports progress to learn.couchflippingacademy.com/api/eg/beat every 15 s (→ /admin → Evergreen).
+(function () {
+  var C = window.CFA_CONFIG || {}, E = C.evergreen || {}, API = E.api;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var token = new URLSearchParams(location.search).get("t") || "";
+  var S = null, offset = 0, player = null, playing = false, joined = false, ended = false, shownChat = 0, offersShown = {};
+  var LEN = E.videoSecs || 5052;
+  var now = function () { return Date.now() + offset; };
+  var livePos = function () { return (now() - S.sessionAt) / 1000; };
+  var stageMsg = $("stageMsg");
+  var setMsg = function (html) { stageMsg.hidden = false; stageMsg.innerHTML = html; };
+  var post = function (path, body) {
+    return fetch(API + path, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body), keepalive: true })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || "Something went wrong."); return j; }); });
+  };
+  var fmtTime = function (t) { return new Date(t).toLocaleString("en-US", { weekday: "long", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }); };
+
+  // Load YouTube's player script now so tapping "Join" can start the video right away.
+  (function () { var s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s); })();
+
+  if (!token) { setMsg('<h2>Grab your seat first</h2><p>This room needs your personal link.</p><a class="btn inline" href="/training">Pick a time</a>'); return; }
+
+  fetch(API + "session?t=" + encodeURIComponent(token)).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (res) {
+    if (!res.ok) throw new Error(res.j.error || "We couldn’t find that seat.");
+    S = res.j; offset = S.now - Date.now(); LEN = S.videoSecs || LEN;
+    tick(); setInterval(tick, 1000);
+  }).catch(function (e) {
+    setMsg('<h2>Hmm, that link didn’t work</h2><p>' + esc(e.message) + '</p><a class="btn inline" href="/training">Pick a new time</a>');
+  });
+
+  // ---- waiting room / gate / ended ----
+  function calLinks() {
+    var start = new Date(S.sessionAt), end = new Date(S.sessionAt + LEN * 1000), room = location.href.split("#")[0];
+    var g = function (d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); };
+    var gcal = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Free Couch Flipping Training") +
+      "&dates=" + g(start) + "/" + g(end) + "&details=" + encodeURIComponent("Your watch link: " + room) + "&location=" + encodeURIComponent(room);
+    var ics = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//CFA//Training//EN\r\nBEGIN:VEVENT\r\nUID:" + token + "@couchflippingacademy.com\r\nDTSTAMP:" + g(new Date()) +
+      "\r\nDTSTART:" + g(start) + "\r\nDTEND:" + g(end) + "\r\nSUMMARY:Free Couch Flipping Training\r\nDESCRIPTION:Your watch link: " + room + "\r\nURL:" + room +
+      "\r\nBEGIN:VALARM\r\nTRIGGER:-PT10M\r\nACTION:DISPLAY\r\nDESCRIPTION:Training starts in 10 minutes\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR";
+    return '<div class="cal-row"><a class="btn sm-btn ghost" target="_blank" rel="noopener" href="' + gcal + '">Google Calendar</a><a class="btn sm-btn ghost" download="couch-flipping-training.ics" href="data:text/calendar;charset=utf-8,' + encodeURIComponent(ics) + '">Apple / Outlook</a></div>';
+  }
+  var waitingPainted = false;
+  function tick() {
+    var pos = livePos();
+    if (pos < 0) {
+      var s = Math.ceil(-pos), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, p2 = function (n) { return String(n).padStart(2, "0"); };
+      if (!waitingPainted) {
+        waitingPainted = true;
+        setMsg('<div class="kicker">★ You’re in' + (S.first ? ", " + esc(S.first) : "") + ' ★</div><h2>The training starts in</h2>' +
+          '<div class="countdown big4" id="wcd"></div><p class="muted">' + esc(fmtTime(S.sessionAt)) + '</p>' +
+          '<p class="muted small-p">Keep this page open, or come back with this link. It’s yours alone.</p>' + calLinks() +
+          '<button type="button" class="linkbtn" id="copyLink">Copy my watch link</button>');
+        var cb = $("copyLink"); if (cb) cb.onclick = function () { navigator.clipboard && navigator.clipboard.writeText(location.href).then(function () { cb.textContent = "Link copied ✓"; }); };
+      }
+      var w = $("wcd"); if (w) w.innerHTML = (h ? "<div><b>" + p2(h) + "</b><small>Hrs</small></div>" : "") + "<div><b>" + p2(m) + "</b><small>Min</small></div><div><b>" + p2(x) + "</b><small>Sec</small></div>";
+      paintCount(0);
+      return;
+    }
+    if (pos >= LEN) { if (!ended) end(); return; }
+    if (!joined && !document.getElementById("joinBtn")) {
+      setMsg('<div class="kicker">★ We’re live ★</div><h2>The training is playing now</h2><p class="muted">' + (pos > 60 ? "You’ll join at the live point." : "Tap below to join with sound.") + '</p><button type="button" class="btn inline join-btn" id="joinBtn">▶ Join the training</button>');
+      $("joinBtn").onclick = join;
+    }
+    if (joined) { paintCount(pos); paintChat(pos); paintOffers(pos); }
+  }
+
+  // ---- player (YouTube, locked: no controls, no skipping) ----
+  function join() {
+    joined = true;
+    $("liveTag").hidden = false;
+    setMsg('<div class="empty-spin"></div><p class="muted">Joining…</p>');
+    var start = function () {
+      player = new YT.Player("ytPlayer", {
+        videoId: E.videoId, width: "100%", height: "100%",
+        playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, modestbranding: 1, rel: 0, playsinline: 1, iv_load_policy: 3, start: Math.max(0, Math.floor(livePos())) },
+        events: {
+          onReady: function (e) { e.target.unMute(); e.target.setVolume(100); e.target.seekTo(Math.max(0, livePos()), true); e.target.playVideo(); },
+          onStateChange: function (e) {
+            if (e.data === 1) { playing = true; stageMsg.hidden = true; $("playerWrap").hidden = false; sync(); }
+            else if (e.data === 2 && !ended) { playing = false; setMsg('<button type="button" class="btn inline join-btn" id="resume">▶ Tap to keep watching</button>'); $("resume").onclick = function () { player.seekTo(livePos(), true); player.playVideo(); }; }
+            else if (e.data === 0) { playing = false; end(); }
+          }
+        }
+      });
+      $("playerWrap").hidden = false;
+    };
+    if (window.YT && YT.Player) start(); else window.onYouTubeIframeAPIReady = start;
+    // Phones sometimes block playback with sound until a direct tap on the page. If it hasn't started, ask for one.
+    setTimeout(function () {
+      if (playing || ended) return;
+      setMsg('<button type="button" class="btn inline join-btn" id="resume">▶ Tap to start the training</button>');
+      $("resume").onclick = function () { if (player && player.playVideo) { player.seekTo(Math.max(0, livePos()), true); player.playVideo(); } };
+    }, 4000);
+    beat(); setInterval(beat, 15e3);
+    setInterval(sync, 10e3);
+    paintChat(livePos(), true);
+  }
+  // Stay on the live point: if the viewer's video drifts more than 4 seconds (buffering, paused tab), jump back.
+  function sync() {
+    if (!player || !player.getCurrentTime || ended) return;
+    var want = livePos();
+    if (Math.abs(player.getCurrentTime() - want) > 4) player.seekTo(want, true);
+  }
+  function beat() {
+    if (!joined || ended || document.hidden || !playing) return;
+    post("beat", { t: token, pos: Math.floor(player && player.getCurrentTime ? player.getCurrentTime() : livePos()) }).catch(function () {});
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) sync(); });
+  $("muteBtn").onclick = function () {
+    if (!player) return;
+    if (player.isMuted()) { player.unMute(); this.textContent = "🔊"; } else { player.mute(); this.textContent = "🔇"; }
+  };
+  $("fsBtn").onclick = function () {
+    var w = $("playerWrap");
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (w.requestFullscreen) w.requestFullscreen();
+    else if (w.webkitRequestFullscreen) w.webkitRequestFullscreen();
+    else { var f = w.querySelector("iframe"); if (f && f.webkitEnterFullscreen) f.webkitEnterFullscreen(); }
+  };
+
+  function end() {
+    ended = true; playing = false;
+    post("beat", { t: token, pos: LEN }).catch(function () {});
+    $("playerWrap").hidden = true; $("liveTag").hidden = true;
+    if (player && player.stopVideo) try { player.stopVideo(); } catch (e) {}
+    setMsg('<div class="kicker">★ Thanks for watching ★</div><h2>This session has ended</h2><p class="muted">Ready to start? Enroll below, or book a quick call if you have questions.</p>');
+    (E.offers || []).forEach(function (o) { showOffer(o); });
+    paintChat(LEN);
+  }
+
+  // ---- offers ----
+  function showOffer(o) {
+    if (offersShown[o.kind]) return; offersShown[o.kind] = true;
+    var el = document.createElement("div");
+    el.className = "offer panel " + (o.kind === "enroll" ? "lit" : "");
+    el.innerHTML = '<div class="offer-txt"><h3>' + esc(o.title) + '</h3><p>' + esc(o.text) + '</p>' + (o.price ? '<div class="offer-price">' + esc(o.price) + '</div>' : "") + '</div>' +
+      '<a class="btn" target="_blank" rel="noopener" href="' + esc(o.url) + '">' + esc(o.button) + '</a>';
+    el.querySelector("a").addEventListener("click", function () { post("beat", { t: token, e: o.kind, pos: Math.floor(livePos()) }).catch(function () {}); });
+    var box = $("offers");
+    if (o.kind === "enroll") box.insertBefore(el, box.firstChild); else box.appendChild(el);
+  }
+  function paintOffers(pos) { (E.offers || []).forEach(function (o) { if (pos >= o.at) showOffer(o); }); }
+
+  // ---- chat ----
+  var CHAT = (window.CFA_ROOM_CHAT || []).slice().sort(function (a, b) { return a.at - b.at; });
+  var list = $("chat");
+  function addMsg(m, mine) {
+    var d = document.createElement("div");
+    d.className = "msg" + (m.r === "h" ? " host" : "") + (mine ? " mine" : "");
+    d.innerHTML = '<b>' + esc(m.n) + (m.r === "h" ? ' <span class="tag">Team</span>' : "") + (mine ? ' <span class="tag">Private to Dylan</span>' : "") + '</b><span>' + esc(m.t) + "</span>";
+    var stick = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
+    list.appendChild(d);
+    if (stick || mine) list.scrollTop = list.scrollHeight;
+  }
+  function paintChat(pos, catchUp) {
+    var start = shownChat;
+    while (shownChat < CHAT.length && CHAT[shownChat].at <= pos) shownChat++;
+    // Joining late? Show only the last few earlier messages, not the whole backlog.
+    var from = catchUp ? Math.max(start, shownChat - 12) : start;
+    for (var i = from; i < shownChat; i++) addMsg(CHAT[i]);
+  }
+  $("askForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var inp = $("askInput"), q = inp.value.trim();
+    if (!q) return;
+    inp.value = "";
+    addMsg({ n: "You", t: q }, true);
+    post("ask", { t: token, q: q, pos: Math.floor(S ? Math.max(0, livePos()) : 0) }).then(function () {
+      addMsg({ n: "Dylan's Team", t: "Got it! Dylan will reply to your email.", r: "h" });
+    }).catch(function (err) { addMsg({ n: "Dylan's Team", t: err.message || "That didn’t send. Try again.", r: "h" }); });
+  });
+
+  // ---- "watching" count (simulated; see config.js evergreen.viewers) ----
+  var seed = 0;
+  function paintCount(pos) {
+    if (!S) return;
+    if (!seed) seed = (S.sessionAt / 60000) % 97;
+    var V = E.viewers || { start: 38, peak: 120 };
+    var peak = V.peak * (0.8 + (seed % 20) / 50);
+    var ramp = pos <= 0 ? 0 : Math.min(1, pos / 420);
+    var fade = pos > 600 ? 1 - Math.min(0.32, (pos - 600) / LEN * 0.4) : 1;
+    var n = Math.round((V.start + (peak - V.start) * ramp) * fade + Math.sin(pos / 37 + seed) * 3);
+    $("viewers").textContent = "· " + Math.max(V.start, n) + " watching";
+  }
+})();
