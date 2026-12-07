@@ -64,7 +64,10 @@
       setMsg('<div class="kicker">★ We’re live ★</div><h2>The training is playing now</h2><p class="muted">' + (pos > 60 ? "You’ll join at the live point." : "Tap below to join with sound.") + '</p><button type="button" class="btn inline join-btn" id="joinBtn">▶ Join the training</button>');
       $("joinBtn").onclick = join;
     }
-    if (joined) { paintCount(pos); paintChat(pos); paintOffers(pos); if (playing) milestones(pos); }
+    // Chat and offers follow what the viewer actually sees and hears: the video's own clock while it plays
+    // (it can sit a few seconds behind the live point after loading or buffering), the live point otherwise.
+    var vpos = playing && player && player.getCurrentTime ? player.getCurrentTime() : pos;
+    if (joined) { paintCount(pos); paintChat(vpos); paintOffers(vpos); if (playing) milestones(vpos); }
   }
 
   // ---- player (YouTube, locked: no controls, no skipping) ----
@@ -75,11 +78,11 @@
     var start = function () {
       player = new YT.Player("ytPlayer", {
         videoId: E.videoId, width: "100%", height: "100%",
-        playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, modestbranding: 1, rel: 0, playsinline: 1, iv_load_policy: 3, start: Math.max(0, Math.floor(livePos())) },
+        playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, modestbranding: 1, rel: 0, playsinline: 1, iv_load_policy: 3, cc_load_policy: 0, cc_lang_pref: "none", start: Math.max(0, Math.floor(livePos())) },
         events: {
           onReady: function (e) { e.target.unMute(); e.target.setVolume(100); e.target.seekTo(Math.max(0, livePos()), true); e.target.playVideo(); },
           onStateChange: function (e) {
-            if (e.data === 1) { playing = true; stageMsg.hidden = true; $("playerWrap").hidden = false; sync(); }
+            if (e.data === 1) { playing = true; stageMsg.hidden = true; $("playerWrap").hidden = false; noCaptions(); sync(); }
             else if (e.data === 2 && !ended) { playing = false; setMsg('<button type="button" class="btn inline join-btn" id="resume">▶ Tap to keep watching</button>'); $("resume").onclick = function () { player.seekTo(livePos(), true); player.playVideo(); }; }
             else if (e.data === 0) { playing = false; end(); }
           }
@@ -98,11 +101,15 @@
     setInterval(sync, 10e3);
     paintChat(livePos(), true);
   }
-  // Stay on the live point: if the viewer's video drifts more than 4 seconds (buffering, paused tab), jump back.
+  // Captions cover the slides. YouTube turns them on for viewers who have them on elsewhere, so switch them off on every play.
+  function noCaptions() {
+    try { player.unloadModule("captions"); player.unloadModule("cc"); player.setOption("captions", "track", {}); } catch (e) {}
+  }
+  // Stay on the live point: if the viewer's video drifts more than 2 seconds (buffering, paused tab), jump back.
   function sync() {
     if (!player || !player.getCurrentTime || ended) return;
     var want = livePos();
-    if (Math.abs(player.getCurrentTime() - want) > 4) player.seekTo(want, true);
+    if (Math.abs(player.getCurrentTime() - want) > 2) player.seekTo(want, true);
   }
   function beat() {
     if (!joined || ended || document.hidden || !playing) return;
