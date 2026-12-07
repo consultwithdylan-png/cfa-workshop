@@ -132,3 +132,5 @@ Change where they point in `config.js` → `links`. Each click is counted as a v
 
 ### Evergreen reminders (GoHighLevel)
 The server (cfa-academy `functions/api/eg/register.js`) posts every evergreen sign-up to the GHL workflow **"CFA Evergreen Training – Reminders"**: confirmation email + text, 1-hour text + email, 5-minute text, and a "haven't joined yet" text 20 minutes in for anyone not tagged `evergreen-attended`. That tag comes from **"CFA Evergreen Training – Joined (tag)"**, pinged by the server the first time someone shows up in the room. Messages use `{{inboundWebhookRequest.webinar_label}}` / `webinar_link`, never the Saturday contact fields. Texts only go to people who checked the SMS box (no consent = no phone sent).
+
+When you change `room.js`, `room-chat.js`, `evergreen.js` or `config.js`, bump the `?v=` on their `<script>` tags in `room.html` / `training.html`, or returning visitors keep the old cached copy.
