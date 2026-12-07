@@ -72,7 +72,7 @@ window.CFA_CONFIG = {
     ],
     // Simulated "watching" count shown in the room (Dylan's call, 2026-12-06).
     viewers: { start: 38, peak: 120 },
-    // GHL inbound webhook for evergreen reminders (separate workflow from the Saturday workshop).
+    // Leave empty: evergreen sign-ups are sent to GoHighLevel by the server (cfa-academy register.js, EG_GHL_WEBHOOK in wrangler.toml).
     // "" = not connected yet; sign-ups are still saved in /admin → Evergreen.
     ghlWebhookUrl: ""
   }
