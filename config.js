@@ -27,10 +27,12 @@ window.CFA_CONFIG = {
 
   // Short links Dylan drops in the Zoom chat during the workshop. Each click is counted
   // (admin → Landing page → Pages shows /enroll and /call), then forwards here.
-  //   couchflippingacademy.com/enroll -> checkout
+  //   couchflippingacademy.com/enroll -> checkout ($799)
+  //   couchflippingacademy.com/foundingmember -> $497 Founding Member checkout (evergreen room)
   //   couchflippingacademy.com/call   -> book a call (leave "" until it's ready; the link then goes to the home page)
   links: {
     enroll: "https://app.cope.com/products/prod_kEBGRSl8",
+    foundingmember: "https://app.cope.com/products/prod_fal1HLuO", // $497 Founding Member rate (the evergreen training's offer)
     call: "https://api.leadconnectorhq.com/widget/bookings/bookwithcfa"
   },
 
@@ -70,6 +72,9 @@ window.CFA_CONFIG = {
       { at: 4365, kind: "enroll", title: "Join Couch Flipping Academy", text: "The full program, 1 year of community and coaching, plus every bonus from the training.", price: "$799", button: "Enroll Now", url: "https://www.couchflippingacademy.com/enroll" },
       { at: 4365, kind: "call", title: "Questions first? Book a call with Dylan", text: "Talk it through with Dylan before you sign up. Grab a quick call and see if it's a fit for you.", button: "Book a Call", url: "https://www.couchflippingacademy.com/call" }
     ],
+    // Testimonial videos that loop on the stage before the training starts (YouTube ids, played in this order).
+    // Jared, Keon, Brian, Cody, Jacob, Korben, Luke, Nick, Charles.
+    waitVideos: ["tI9C-mhf1P4", "08neLxi2O70", "AursKf5fDu4", "aJC1ueLAHWI", "J_PNlIKEieg", "WuWjqxkriXI", "1AD1dkhRoA0", "1Z6J4BZFjaQ", "2va_p0bHc2c"],
     // Simulated "watching" count shown in the room (Dylan's call, 2026-12-06).
     viewers: { start: 38, peak: 120 },
     // Leave empty: evergreen sign-ups are sent to GoHighLevel by the server (cfa-academy register.js, EG_GHL_WEBHOOK in wrangler.toml).

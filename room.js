@@ -20,6 +20,9 @@
 
   // Load YouTube's player script now so tapping "Join" can start the video right away.
   (function () { var s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s); })();
+  var ytQ = [];
+  window.onYouTubeIframeAPIReady = function () { ytQ.splice(0).forEach(function (f) { f(); }); };
+  var ytReady = function (f) { if (window.YT && YT.Player) f(); else ytQ.push(f); };
 
   if (!token) { setMsg('<h2>Grab your seat first</h2><p>This room needs your personal link.</p><a class="btn inline" href="/training">Pick a time</a>'); return; }
 
@@ -49,16 +52,20 @@
       var s = Math.ceil(-pos), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, p2 = function (n) { return String(n).padStart(2, "0"); };
       if (!waitingPainted) {
         waitingPainted = true;
-        setMsg('<div class="kicker">★ You’re in' + (S.first ? ", " + esc(S.first) : "") + ' ★</div><h2>The training starts in</h2>' +
+        stageMsg.hidden = true;
+        var wi = $("waitInfo"); wi.hidden = false;
+        wi.innerHTML = '<div class="kicker">★ You’re in' + (S.first ? ", " + esc(S.first) : "") + ' ★</div><h2>The training starts in</h2>' +
           '<div class="countdown big4" id="wcd"></div><p class="muted">' + esc(fmtTime(S.sessionAt)) + '</p>' +
           '<p class="muted small-p">Keep this page open, or come back with this link. It’s yours alone.</p>' + calLinks() +
-          '<button type="button" class="linkbtn" id="copyLink">Copy my watch link</button>');
+          '<button type="button" class="linkbtn" id="copyLink">Copy my watch link</button>';
         var cb = $("copyLink"); if (cb) cb.onclick = function () { navigator.clipboard && navigator.clipboard.writeText(location.href).then(function () { cb.textContent = "Link copied ✓"; }); };
+        startPromo();
       }
       var w = $("wcd"); if (w) w.innerHTML = (h ? "<div><b>" + p2(h) + "</b><small>Hrs</small></div>" : "") + "<div><b>" + p2(m) + "</b><small>Min</small></div><div><b>" + p2(x) + "</b><small>Sec</small></div>";
       paintCount(0);
       return;
     }
+    if (promo || !$("waitInfo").hidden) stopPromo();
     if (pos >= LEN) { if (!ended) end(); return; }
     if (!joined && !document.getElementById("joinBtn")) {
       setMsg('<div class="kicker">★ We’re live ★</div><h2>The training is playing now</h2><p class="muted">' + (pos > 60 ? "You’ll join at the live point." : "Tap below to join with sound.") + '</p><button type="button" class="btn inline join-btn" id="joinBtn">▶ Join the training</button>');
@@ -68,6 +75,36 @@
     // (it can sit a few seconds behind the live point after loading or buffering), the live point otherwise.
     var vpos = playing && player && player.getCurrentTime ? player.getCurrentTime() : pos;
     if (joined) { paintCount(pos); paintChat(vpos); paintOffers(vpos); if (playing) milestones(vpos); }
+  }
+
+  // ---- waiting room: student testimonials loop on the stage until the training starts ----
+  var promo = null;
+  function startPromo() {
+    var ids = (E.waitVideos || []).filter(Boolean);
+    if (!ids.length) { stageMsg.hidden = false; stageMsg.innerHTML = $("waitInfo").innerHTML; $("waitInfo").hidden = true; return; }
+    $("promoWrap").hidden = false;
+    ytReady(function () {
+      if (promo === false) return;
+      promo = new YT.Player("promoPlayer", {
+        width: "100%", height: "100%",
+        playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, modestbranding: 1, rel: 0, playsinline: 1, iv_load_policy: 3, cc_load_policy: 0, loop: 1, playlist: ids.join(",") },
+        events: {
+          onReady: function (e) { e.target.mute(); e.target.loadPlaylist(ids, 0, 0); e.target.setLoop(true); },
+          onStateChange: function (e) { if (e.data === 0 && e.target.getPlaylistIndex() >= ids.length - 1) e.target.playVideoAt(0); },
+          onError: function (e) { try { e.target.nextVideo(); } catch (x) {} }
+        }
+      });
+    });
+    $("promoSound").onclick = function () {
+      if (!promo || !promo.isMuted) return;
+      if (promo.isMuted()) { promo.unMute(); promo.setVolume(100); promo.playVideo(); this.textContent = "🔊 Sound on"; }
+      else { promo.mute(); this.textContent = "🔇 Tap for sound"; }
+    };
+  }
+  function stopPromo() {
+    try { if (promo && promo.destroy) promo.destroy(); } catch (e) {}
+    promo = false;
+    $("promoWrap").hidden = true; $("waitInfo").hidden = true;
   }
 
   // ---- player (YouTube, locked: no controls, no skipping) ----
@@ -90,7 +127,7 @@
       });
       $("playerWrap").hidden = false;
     };
-    if (window.YT && YT.Player) start(); else window.onYouTubeIframeAPIReady = start;
+    ytReady(start);
     // Phones sometimes block playback with sound until a direct tap on the page. If it hasn't started, ask for one.
     setTimeout(function () {
       if (playing || ended) return;
