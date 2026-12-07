@@ -64,7 +64,7 @@
       setMsg('<div class="kicker">★ We’re live ★</div><h2>The training is playing now</h2><p class="muted">' + (pos > 60 ? "You’ll join at the live point." : "Tap below to join with sound.") + '</p><button type="button" class="btn inline join-btn" id="joinBtn">▶ Join the training</button>');
       $("joinBtn").onclick = join;
     }
-    if (joined) { paintCount(pos); paintChat(pos); paintOffers(pos); }
+    if (joined) { paintCount(pos); paintChat(pos); paintOffers(pos); if (playing) milestones(pos); }
   }
 
   // ---- player (YouTube, locked: no controls, no skipping) ----
@@ -215,6 +215,20 @@
       addMsg({ n: "Dylan's Team", t: err.message || "That didn’t send. Try again.", r: "h" });
     });
   });
+
+  // ---- Facebook pixel: watch milestones (same names + ids as the server's Conversions API copy, so Meta counts once).
+  // Names match EG_MILESTONES in cfa-academy functions/_eg.js. Lead is fired on the sign-up page.
+  var MS = [["join", "TrainingJoined", 0], ["p25", "TrainingWatched25", Math.round(LEN * 0.25)], ["p50", "TrainingWatched50", Math.round(LEN * 0.5)],
+    ["p75", "TrainingWatched75", Math.round(LEN * 0.75)], ["offer", "TrainingSawOffer", ((E.offers || [])[0] || {}).at || 4365], ["done", "TrainingCompleted", LEN - 60]];
+  var fired = {}; try { fired = JSON.parse(localStorage.getItem("cfa_eg_ms_" + token) || "{}"); } catch (e) {}
+  function milestones(pos) {
+    MS.forEach(function (m) {
+      if (fired[m[0]] || pos < m[2]) return;
+      fired[m[0]] = 1;
+      try { localStorage.setItem("cfa_eg_ms_" + token, JSON.stringify(fired)); } catch (e) {}
+      window.CFA_FB && window.CFA_FB(m[1], { content_name: "Evergreen training", event_id: "eg-" + token + "-" + m[0] });
+    });
+  }
 
   // ---- "watching" count (simulated; see config.js evergreen.viewers) ----
   var seed = 0;
