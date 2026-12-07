@@ -41,10 +41,14 @@
   </section>
 
   <aside class="room-side panel">
-    <div class="chat-head"><b>Live chat</b><small>Questions go privately to Dylan</small></div>
+    <div class="chat-head"><b>Live chat</b><small>Say hi, share where you're watching from 👋</small></div>
     <div class="chat-list" id="chat" aria-live="polite"></div>
+    <div class="chat-mode" role="tablist">
+      <button type="button" class="on" data-mode="chat" role="tab" aria-selected="true">💬 Chat</button>
+      <button type="button" data-mode="ask" role="tab" aria-selected="false">🔒 Ask Dylan privately</button>
+    </div>
     <form class="chat-form" id="askForm">
-      <input id="askInput" maxlength="800" placeholder="Ask Dylan a question…" autocomplete="off">
+      <input id="askInput" maxlength="280" placeholder="Say something to the room…" autocomplete="off" enterkeyhint="send">
       <button type="submit" aria-label="Send">➤</button>
     </form>
   </aside>

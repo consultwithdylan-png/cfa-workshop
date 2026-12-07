@@ -417,3 +417,10 @@ footer .bottom{text-align:center;margin-top:24px}
 
 .eg-jump{display:none}
 @media (max-width:860px){.eg-jump{display:block;margin:6px 0 4px}}
+
+/* room chat: Chat / Ask Dylan switch */
+.chat-mode{display:flex;gap:6px;padding:10px 12px 0;border-top:1px solid var(--line)}
+.chat-mode button{flex:1;border:1px solid var(--line);background:rgba(4,10,31,.6);color:var(--muted);border-radius:999px;padding:7px 8px;font:600 12.5px/1 Inter,sans-serif;cursor:pointer}
+.chat-mode button.on{color:#fff;border-color:var(--blue-2);background:linear-gradient(180deg,rgba(56,182,255,.3),rgba(15,107,255,.25))}
+.chat-mode+.chat-form{border-top:0}
+.msg.failed span{opacity:.5;text-decoration:line-through}

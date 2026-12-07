@@ -26,7 +26,7 @@
   fetch(API + "session?t=" + encodeURIComponent(token)).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (res) {
     if (!res.ok) throw new Error(res.j.error || "We couldn’t find that seat.");
     S = res.j; offset = S.now - Date.now(); LEN = S.videoSecs || LEN;
-    tick(); setInterval(tick, 1000);
+    tick(); setInterval(tick, 1000); loadChat();
   }).catch(function (e) {
     setMsg('<h2>Hmm, that link didn’t work</h2><p>' + esc(e.message) + '</p><a class="btn inline" href="/training">Pick a new time</a>');
   });
@@ -150,10 +150,12 @@
   function addMsg(m, mine) {
     var d = document.createElement("div");
     d.className = "msg" + (m.r === "h" ? " host" : "") + (mine ? " mine" : "");
-    d.innerHTML = '<b>' + esc(m.n) + (m.r === "h" ? ' <span class="tag">Team</span>' : "") + (mine ? ' <span class="tag">Private to Dylan</span>' : "") + '</b><span>' + esc(m.t) + "</span>";
+    d.innerHTML = '<b>' + esc(m.n) + (m.r === "h" ? ' <span class="tag">Team</span>' : "") + (mine === "chat" ? ' <span class="tag">You</span>' : mine ? ' <span class="tag">Private to Dylan</span>' : "") + '</b><span>' + esc(m.t) + "</span>";
     var stick = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
     list.appendChild(d);
+    while (list.children.length > 200) list.removeChild(list.firstChild);
     if (stick || mine) list.scrollTop = list.scrollHeight;
+    return d;
   }
   function paintChat(pos, catchUp) {
     var start = shownChat;
@@ -162,15 +164,56 @@
     var from = catchUp ? Math.max(start, shownChat - 12) : start;
     for (var i = from; i < shownChat; i++) addMsg(CHAT[i]);
   }
+  // Real attendee chat: my own comments show instantly; others in my session arrive every 5 s;
+  // comments from earlier sessions replay at the moment they were written (merged into CHAT by video position).
+  var mode = "chat", lastLive = 0, seenLive = {}, pastLoaded = false;
+  document.querySelectorAll(".chat-mode button").forEach(function (b) {
+    b.onclick = function () {
+      mode = b.getAttribute("data-mode");
+      document.querySelectorAll(".chat-mode button").forEach(function (x) { var on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); });
+      $("askInput").placeholder = mode === "chat" ? "Say something to the room…" : "Ask Dylan a question (only he sees it)…";
+      $("askInput").maxLength = mode === "chat" ? 280 : 800;
+      $("askInput").focus();
+    };
+  });
+  function loadChat() {
+    if (!S || !API) return;
+    fetch(API + "chat?t=" + encodeURIComponent(token) + "&after=" + lastLive).then(function (r) { return r.json(); }).then(function (j) {
+      if (!pastLoaded && j.past) {
+        pastLoaded = true;
+        var have = {}; CHAT.forEach(function (m) { have[m.n + "|" + m.t] = 1; });
+        j.past.forEach(function (m) { if (!have[m.n + "|" + m.t]) CHAT.push({ at: m.at, n: m.n, t: m.t }); });
+        CHAT.sort(function (a, b) { return a.at - b.at; });
+        // Anything that would already have shown before now counts as shown (no burst of old messages).
+        if (joined) { var p = livePos(); while (shownChat < CHAT.length && CHAT[shownChat].at <= p - 60) shownChat++; }
+      }
+      (j.live || []).forEach(function (m) {
+        lastLive = Math.max(lastLive, m.id);
+        if (seenLive[m.id] || m.mine) return;
+        seenLive[m.id] = 1;
+        if (joined || ended) addMsg({ n: m.n, t: m.t });
+      });
+    }).catch(function () {});
+  }
+  var chatTimer = setInterval(function () { if (S) loadChat(); }, 5000);
   $("askForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var inp = $("askInput"), q = inp.value.trim();
-    if (!q) return;
+    if (!q || !S) return;
     inp.value = "";
-    addMsg({ n: "You", t: q }, true);
-    post("ask", { t: token, q: q, pos: Math.floor(S ? Math.max(0, livePos()) : 0) }).then(function () {
-      addMsg({ n: "Dylan's Team", t: "Got it! Dylan will reply to your email.", r: "h" });
-    }).catch(function (err) { addMsg({ n: "Dylan's Team", t: err.message || "That didn’t send. Try again.", r: "h" }); });
+    var pos = Math.floor(Math.max(0, livePos()));
+    if (mode === "ask") {
+      addMsg({ n: "You", t: q }, true);
+      post("ask", { t: token, q: q, pos: pos }).then(function () {
+        addMsg({ n: "Dylan's Team", t: "Got it! Dylan will reply to your email.", r: "h" });
+      }).catch(function (err) { addMsg({ n: "Dylan's Team", t: err.message || "That didn’t send. Try again.", r: "h" }); });
+      return;
+    }
+    var mine = addMsg({ n: (S.first || "You"), t: q }, "chat");
+    post("chat", { t: token, body: q, pos: pos }).then(function (j) { if (j.id) seenLive[j.id] = 1; }).catch(function (err) {
+      if (mine) mine.classList.add("failed");
+      addMsg({ n: "Dylan's Team", t: err.message || "That didn’t send. Try again.", r: "h" });
+    });
   });
 
   // ---- "watching" count (simulated; see config.js evergreen.viewers) ----
