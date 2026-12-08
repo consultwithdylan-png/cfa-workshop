@@ -61,16 +61,17 @@ window.CFA_CONFIG = {
   // Sign-up page: couchflippingacademy.com/training → watch room: couchflippingacademy.com/room?t=<personal token>.
   // Stats, who watched and how far: learn.couchflippingacademy.com/admin → Evergreen.
   evergreen: {
-    videoId: "keQQlF2gw3I",      // YouTube (unlisted) "Couch Flipping Academy Workshop Replay", 1:24:12
-    videoSecs: 5052,              // keep in sync with EG_VIDEO_SECS in cfa-academy functions/_eg.js
+    videoId: "juYLPwlV348",      // YouTube (unlisted) "V2 Couch Flipping Academy Recording", 1:07:25 (was keQQlF2gw3I until 2026-12-07)
+    videoSecs: 4045,              // keep in sync with EG_VIDEO_SECS in cfa-academy functions/_eg.js
     everyMinutes: 15,             // a session starts every 15 minutes, around the clock
     primeTimes: ["12:00", "19:00"], // besides the next session, the form offers the next noon / 7 PM (visitor's time zone)
     slotsShown: 3,                // how many start times the form offers
     api: "https://learn.couchflippingacademy.com/api/eg/",
-    // Pop-up offers in the room (seconds into the video). Both show together when the enroll link drops (1:12:45).
+    // Pop-up offers in the room (seconds into the video). Both show together right after Dylan says
+    // "you will get all of this for $497 at our founding member rate" (1:00:43); he says "two buttons should have just opened up below" at 1:00:55.
     offers: [
-      { at: 4365, kind: "enroll", title: "Join Couch Flipping Academy", text: "The full program, 1 year of community and coaching, plus every bonus from the training.", price: "$799", button: "Enroll Now", url: "https://www.couchflippingacademy.com/enroll" },
-      { at: 4365, kind: "call", title: "Questions first? Book a call with Dylan", text: "Talk it through with Dylan before you sign up. Grab a quick call and see if it's a fit for you.", button: "Book a Call", url: "https://www.couchflippingacademy.com/call" }
+      { at: 3643, kind: "enroll", title: "Join Couch Flipping Academy", text: "Founding member rate: the full program, 1 year of community + 24 coaching calls, and all 3 bonuses. Klarna or Afterpay at checkout.", price: "$497", button: "Enroll Now", url: "https://www.couchflippingacademy.com/foundingmember" },
+      { at: 3643, kind: "call", title: "Questions first? Book a call with Dylan", text: "Talk it through with Dylan before you sign up. Grab a quick call and see if it's a fit for you.", button: "Book a Call", url: "https://www.couchflippingacademy.com/call" }
     ],
     // Testimonial videos that loop on the stage before the training starts (YouTube ids, played in this order).
     // Jared, Keon, Brian, Cody, Jacob, Korben, Luke, Nick, Charles.

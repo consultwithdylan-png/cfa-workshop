@@ -90,7 +90,10 @@
         playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, modestbranding: 1, rel: 0, playsinline: 1, iv_load_policy: 3, cc_load_policy: 0, loop: 1, playlist: ids.join(",") },
         events: {
           onReady: function (e) { e.target.mute(); e.target.loadPlaylist(ids, 0, 0); e.target.setLoop(true); },
-          onStateChange: function (e) { if (e.data === 0 && e.target.getPlaylistIndex() >= ids.length - 1) e.target.playVideoAt(0); },
+          onStateChange: function (e) {
+            if (e.data === 1) { try { e.target.unloadModule("captions"); e.target.unloadModule("cc"); } catch (x) {} }
+            if (e.data === 0 && e.target.getPlaylistIndex() >= ids.length - 1) e.target.playVideoAt(0);
+          },
           onError: function (e) { try { e.target.nextVideo(); } catch (x) {} }
         }
       });
@@ -117,7 +120,7 @@
         videoId: E.videoId, width: "100%", height: "100%",
         playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, modestbranding: 1, rel: 0, playsinline: 1, iv_load_policy: 3, cc_load_policy: 0, cc_lang_pref: "none", start: Math.max(0, Math.floor(livePos())) },
         events: {
-          onReady: function (e) { e.target.unMute(); e.target.setVolume(100); e.target.seekTo(Math.max(0, livePos()), true); e.target.playVideo(); },
+          onReady: function (e) { noCaptions(); e.target.unMute(); e.target.setVolume(100); e.target.seekTo(Math.max(0, livePos()), true); e.target.playVideo(); },
           onStateChange: function (e) {
             if (e.data === 1) { playing = true; stageMsg.hidden = true; $("playerWrap").hidden = false; noCaptions(); sync(); }
             else if (e.data === 2 && !ended) { playing = false; setMsg('<button type="button" class="btn inline join-btn" id="resume">▶ Tap to keep watching</button>'); $("resume").onclick = function () { player.seekTo(livePos(), true); player.playVideo(); }; }

@@ -18,7 +18,7 @@ This is the registration page for the free weekly couch-flipping workshop (a web
 
 ## Evergreen training (added 2026-12-06)
 
-A second funnel beside the live Saturday workshop: **/training** (sign-up, pick a start time; one every 15 min around the clock; the form offers the next session plus the next noon and 7 PM in the visitor's time, `evergreen.primeTimes`) → **/room?t=<personal token>** (the replay plays in sync like it's live: no controls, late joiners join at the live point, scripted chat from `room-chat.js` plus real attendee chat (live to the same session, replayed later; hide in admin), simulated viewer count, Enroll/Book-a-call offers pop up at 1:12:45 / 1:22:10, "Ask Dylan" questions get emailed to Dylan).
+A second funnel beside the live Saturday workshop: **/training** (sign-up, pick a start time; one every 15 min around the clock; the form offers the next session plus the next noon and 7 PM in the visitor's time, `evergreen.primeTimes`) → **/room?t=<personal token>** (the replay plays in sync like it's live: no controls, late joiners join at the live point, scripted chat from `room-chat.js` plus real attendee chat (live to the same session, replayed later; hide in admin), simulated viewer count, student testimonials loop on the stage before it starts (`evergreen.waitVideos`), Enroll ($497 via /foundingmember) + Book-a-call offers pop up together at 1:00:43 right after the $497 offer, "Ask Dylan" questions get emailed to Dylan). Video since 2026-12-07: YouTube juYLPwlV348 (V2, 1:07:25); chat timed against a transcript of it, reactions always after Dylan asks.
 Files: `training.html`, `evergreen.js`, `room.html`, `room.js`, `room-chat.js`; settings in `config.js` → `evergreen`. Backend + tracking live in cfa-academy (`/api/eg/*`); stats at learn.couchflippingacademy.com/admin → **Evergreen** (who watched, how far, drop-off by minute, clicks).
 GHL: evergreen sign-ups are only sent to GHL when `evergreen.ghlWebhookUrl` is set (needs its own workflow, not the Saturday one).
 
@@ -114,6 +114,7 @@ If you rename or add form fields, update the GHL workflow mapping too.
 ## Workshop chat links (/enroll, /call)
 Short links Dylan pastes in the Zoom chat during the pitch:
 - `couchflippingacademy.com/enroll` forwards to the $799 checkout (mid-pitch).
+- `couchflippingacademy.com/foundingmember` forwards to the $497 Founding Member checkout (COPE prod_fal1HLuO; the evergreen room's Enroll button).
 - `couchflippingacademy.com/call` is the book-a-call page (`call.html`, `call.js`): questions first (work, goal, hours, truck, experience, ready to invest, notes), saved to the course app (`applyUrl`, also sent to GHL (`ghlCallWebhookUrl` → workflow "CFA Book-a-Call Answers": contact field Call Application, tag call-application, contact note) and → /admin → Leads, stage Booked a Call, and emailed to Dylan), then the GHL calendar from `links.call` with name/email/phone prefilled. Meta events: CallLinkClick on view, SubmitApplication on submit.
 
 Change where they point in `config.js` → `links`. Each click is counted as a view of `/enroll` or `/call` (learn.couchflippingacademy.com/admin → Landing page → Pages). These don't count toward landing-page visitors or conversion rate. Files: `enroll.html` + `go.js` (redirect), `call.html` + `call.js` (questions + calendar).

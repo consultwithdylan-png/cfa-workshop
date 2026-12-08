@@ -1,203 +1,218 @@
-// Scripted chat for the evergreen room (room.html). Each line shows up at `at` seconds into the video.
-// Lines marked REAL mirror what Dylan reads or reacts to on the replay (YouTube transcript of keQQlF2gw3I), placed a few
-// seconds before he reads them; reactions to his prompts land 1-3 s AFTER he finishes asking (word-timed within the caption chunk).
-// Viewer comments trail what he's covering, never run ahead of it. Every name is "First L." to match how real attendees show (functions/api/eg/chat.js displayName).
-// The rest is engagement filler timed to the slides. role: "h" = host/team. No income claims beyond what Dylan reads on the video.
+// Scripted chat for the evergreen room (room.html), V2 training (YouTube juYLPwlV348, 1:07:25, uploaded 2026-12-07).
+// Each line shows at `at` seconds into the video. Timed against a word-level transcript of the edited video:
+// reactions land 0.5-3 s AFTER Dylan finishes asking; lines marked REAL are comments he reads aloud and show 1-3 s before he reads them
+// (never before he asks). Filler only references what he has already covered. Every name is "First L.". role r:"h" = host/team.
+// To retime a line, change its `at` (seconds into the video). Transcript timings: TurboScribe SRTs of the edited audio, Dec 7 2026.
 window.CFA_ROOM_CHAT = [
-  { at: 0, n: "Brenda K.", t: "Dallas, Texas 👋" }, // REAL
-  { at: 4, n: "Shonda L.", t: "Lancaster here!" }, // REAL
-  { at: 12, n: "Carlos G.", t: "Houston, Texas 🤠" }, // REAL
-  { at: 24, n: "Dylan's Team", t: "Welcome in! Drop where you're watching from 👇", r: "h" },
-  { at: 33, n: "Kevin R.", t: "Columbus GA" }, // REAL
-  { at: 49, n: "Marcus W.", t: "Clarksville, Georgia. Backing up a trailer of couches right now, first day 💪" }, // REAL
-  { at: 80, n: "Ashley P.", t: "Ohio! Hi all" }, // REAL
-  { at: 95, n: "Dylan's Team", t: "Grab a pen and paper, there's a lot coming 📝", r: "h" },
-  { at: 135, n: "Jordan B.", t: "got my notebook" },
-  { at: 155, n: "Dee H.", t: "this is for me. tired of living paycheck to paycheck" },
-  { at: 175, n: "Rachel T.", t: "this is exactly why I'm here. tired of the snowball crawling" },
-  { at: 225, n: "Carlos G.", t: "same here" },
-  { at: 246, n: "Mike T.", t: "ALL IN" }, // REAL
-  { at: 247, n: "Kevin R.", t: "ALL IN 🔥" }, // REAL
-  { at: 248, n: "Rachel T.", t: "all in 🙌" }, // REAL
-  { at: 250, n: "Jose R.", t: "ALL IN" }, // REAL
-  { at: 251, n: "Shonda L.", t: "all in" }, // REAL
-  { at: 253, n: "Tasha M.", t: "all in!" }, // REAL
-  { at: 255, n: "Carlos G.", t: "ALL IN!!" }, // REAL
-  { at: 257, n: "Dee H.", t: "all in 💯" }, // REAL
-  { at: 260, n: "Lauren F.", t: "ALL IN" }, // REAL
-  { at: 263, n: "Nate C.", t: "all in, let's go" }, // REAL
-  { at: 295, n: "Nate C.", t: "debt free is the goal" },
-  { at: 335, n: "Mike T.", t: "family is the whole reason for me" },
-  { at: 355, n: "Shonda L.", t: "same ❤️" },
-  { at: 390, n: "Greg D.", t: "my wife and I have been talking about a side hustle for months" },
-  { at: 425, n: "Mia S.", t: "Jacob's story is crazy" },
-  { at: 470, n: "Jose R.", t: "everybody needs a couch lol true" },
-  { at: 495, n: "Tiffany A.", t: "people always need couches true" },
-  { at: 545, n: "Brenda K.", t: "never thought about couches before today" },
-  { at: 585, n: "Jordan B.", t: "holy trinity lol I like it" },
-  { at: 635, n: "Dee H.", t: "trailers that cheap?? love it" },
-  { at: 679, n: "Rachel T.", t: "got it" }, // REAL
-  { at: 680, n: "Marcus W.", t: "makes sense" }, // REAL
-  { at: 681, n: "Jenny W.", t: "👍" }, // REAL
-  { at: 683, n: "Greg D.", t: "got it" }, // REAL
-  { at: 684, n: "Tiffany A.", t: "got it 👍" }, // REAL
-  { at: 686, n: "Jose R.", t: "yes" }, // REAL
-  { at: 690, n: "Dylan's Team", t: "Hearing Dylan's story is the best part 👇", r: "h" },
-  { at: 760, n: "Tasha M.", t: "love the faith first part 🙏" },
-  { at: 785, n: "Greg D.", t: "faith family purpose 🙌" },
-  { at: 801, n: "Mike T.", t: "Hormozi!" }, // REAL
-  { at: 802, n: "Carlos G.", t: "Hormozi" }, // REAL
-  { at: 803, n: "Nate C.", t: "Hormozi!" }, // REAL
-  { at: 804, n: "Mia S.", t: "Mozi 🔥" }, // REAL
-  { at: 806, n: "Lauren F.", t: "that's Alex Hormozi" }, // REAL
-  { at: 807, n: "Jordan B.", t: "that's Alex Hormozi" }, // REAL
-  { at: 810, n: "Greg D.", t: "that guy's a legend" }, // REAL
-  { at: 813, n: "Dee H.", t: "100M Offers 📚" }, // REAL
-  { at: 819, n: "Ashley P.", t: "no way you know Hormozi" }, // REAL
-  { at: 823, n: "Tasha M.", t: "that's awesome you know him" }, // REAL
-  { at: 834, n: "Kevin R.", t: "Gym Launch, that's wild" }, // REAL
-  { at: 875, n: "Nate C.", t: "wow that's a hard season" },
-  { at: 905, n: "Lauren F.", t: "respect for sharing that" },
-  { at: 930, n: "Kevin R.", t: "$50 couch, that's how it starts" },
-  { at: 965, n: "Carlos G.", t: "$50 on marketplace! that's it" },
-  { at: 1000, n: "Ashley P.", t: "garage to warehouse is wild" },
-  { at: 1035, n: "Mia S.", t: "from a garage 🔥" },
-  { at: 1075, n: "Tiffany A.", t: "teaching it now, love that" },
-  { at: 1110, n: "Rachel T.", t: "ok that makes me feel better, I don't need a huge operation" },
-  { at: 1135, n: "Jordan B.", t: "1k extra a month would change everything for us" },
-  { at: 1175, n: "Dee H.", t: "Korben in high school 😳" },
-  { at: 1240, n: "Nate C.", t: "good for Jared" },
-  { at: 1290, n: "Greg D.", t: "those numbers are wild" },
-  { at: 1345, n: "Lauren F.", t: "how much do you usually start with?" },
-  { at: 1350, n: "Dylan's Team", t: "He covers what you need to start a little later 👍", r: "h" },
-  { at: 1378, n: "Tony R.", t: "Are certain brands worth more?" }, // REAL
-  { at: 1385, n: "Dylan's Team", t: "Got your notebook? This next part is the good stuff 👇", r: "h" },
-  { at: 1387, n: "Tony R.", t: "ready" }, // REAL
-  { at: 1389, n: "Adam C.", t: "ready" }, // REAL
-  { at: 1397, n: "Rachel T.", t: "ready!" }, // REAL
-  { at: 1398, n: "Dee H.", t: "ready 📝" }, // REAL
-  { at: 1400, n: "Kevin R.", t: "READY" }, // REAL
-  { at: 1401, n: "Mia S.", t: "ready!" }, // REAL
-  { at: 1403, n: "Jose R.", t: "ready 🙌" }, // REAL
-  { at: 1405, n: "Lauren F.", t: "ready" }, // REAL
-  { at: 1437, n: "Mike T.", t: "ready" },
-  { at: 1465, n: "Carlos G.", t: "writing this down" },
-  { at: 1557, n: "Greg D.", t: "that's huge" }, // REAL
-  { at: 1560, n: "Tiffany A.", t: "that changes everything" }, // REAL
-  { at: 1585, n: "Shonda L.", t: "the partnership idea is so smart" },
-  { at: 1615, n: "Tiffany A.", t: "that's smart" },
-  { at: 1645, n: "Jose R.", t: "wait how do you find places to partner with?" },
-  { at: 1651, n: "Marcus W.", t: "free is always better 😂" }, // REAL
-  { at: 1654, n: "Mia S.", t: "facts" }, // REAL
-  { at: 1680, n: "Dylan's Team", t: "He walks through exactly how in the next few minutes 👀", r: "h" },
-  { at: 1745, n: "Dee H.", t: "what kind of places?" },
-  { at: 1751, n: "Mike T.", t: "this is absolutely amazing" }, // REAL
-  { at: 1755, n: "Carlos G.", t: "me!!" }, // REAL
-  { at: 1756, n: "Shonda L.", t: "🙋‍♀️" }, // REAL
-  { at: 1758, n: "Nate C.", t: "yes please" }, // REAL
-  { at: 1760, n: "Dee H.", t: "sign me up" }, // REAL
-  { at: 1810, n: "Brenda K.", t: "building relationships > chasing deals. writing that down" },
-  { at: 1828, n: "Jordan B.", t: "makes sense" }, // REAL
-  { at: 1830, n: "Ashley P.", t: "yes" }, // REAL
-  { at: 1865, n: "Nate C.", t: "this would work in my town for sure" },
-  { at: 1915, n: "Greg D.", t: "being picky is key" },
-  { at: 1975, n: "Ashley P.", t: "mission statement, never would have thought of that" },
-  { at: 2025, n: "Lauren F.", t: "3 questions, got it 📝" },
-  { at: 2085, n: "Kevin R.", t: "call, email, show up. got it" },
-  { at: 2145, n: "Carlos G.", t: "so simple but nobody does it" },
-  { at: 2205, n: "Mia S.", t: "free pickup is a win for them too" },
-  { at: 2270, n: "Dylan's Team", t: "He answers that right now 😄", r: "h" },
-  { at: 2265, n: "Tiffany A.", t: "what about gross couches lol" },
-  { at: 2290, n: "Dylan's Team", t: "Making sense so far? Type YES 👇", r: "h" },
-  { at: 2317, n: "Tony R.", t: "Yes, good deal. Game changing" }, // REAL
-  { at: 2323, n: "Tasha M.", t: "YES" },
-  { at: 2326, n: "Marcus W.", t: "yes!" },
-  { at: 2330, n: "Rachel T.", t: "yes" },
-  { at: 2355, n: "Jordan B.", t: "yes!" },
-  { at: 2360, n: "Dee H.", t: "YES" },
-  { at: 2365, n: "Nate C.", t: "yes 🙌" },
-  { at: 2395, n: "Greg D.", t: "finding is half the battle, makes sense" },
-  { at: 2525, n: "Lauren F.", t: "the difference is the presentation" },
-  { at: 2535, n: "Jose R.", t: "$950 vs $450 for the same couch 😳" },
-  { at: 2725, n: "Mia S.", t: "I've seen those before and afters on FB" },
-  { at: 2792, n: "Tiffany A.", t: "pet hair is my enemy 😂" },
-  { at: 2815, n: "Brenda K.", t: "what do you use to clean them?" },
-  { at: 2855, n: "Ashley P.", t: "he's covering it right now" },
-  { at: 2875, n: "Jordan B.", t: "phone pics work??" },
-  { at: 2905, n: "Kevin R.", t: "lighting makes such a difference" },
-  { at: 2945, n: "Dee H.", t: "good lighting, clean background. easy" },
-  { at: 3005, n: "Nate C.", t: "listing tips are gold" },
-  { at: 3035, n: "Carlos G.", t: "3x 😳" },
-  { at: 3045, n: "Greg D.", t: "honesty in the listing 👍" },
-  { at: 3095, n: "Mike T.", t: "no truck needed?? that was my biggest worry" },
-  { at: 3125, n: "Lauren F.", t: "U-Haul trailer, perfect" },
-  { at: 3155, n: "Shonda L.", t: "cleaning, staging, listing, delivery 📝" },
-  { at: 3175, n: "Carlos G.", t: "what about delivery fees?" },
-  { at: 3177, n: "Greg D.", t: "absolutely" }, // REAL
-  { at: 3178, n: "Tasha M.", t: "in a heartbeat" }, // REAL
-  { at: 3181, n: "Rachel T.", t: "Got it" }, // REAL
-  { at: 3182, n: "Carlos G.", t: "got it" }, // REAL
-  { at: 3183, n: "Jordan B.", t: "Got it!" }, // REAL
-  { at: 3186, n: "Lauren F.", t: "got it 👍" }, // REAL
-  { at: 3188, n: "Mike T.", t: "GOT IT" }, // REAL
-  { at: 3190, n: "Tiffany A.", t: "got it" }, // REAL
-  { at: 3194, n: "Dylan's Team", t: "Secret #3 is the one people love most 👇", r: "h" },
-  { at: 3340, n: "Mia S.", t: "buyers waiting before you even post?" },
-  { at: 3355, n: "Rachel T.", t: "a buyers group is genius" },
-  { at: 3425, n: "Tiffany A.", t: "making my group tonight" },
-  { at: 3505, n: "Tasha M.", t: "so you post in your own group first?" },
-  { at: 3545, n: "Jordan B.", t: "this is the part I needed" },
-  { at: 3552, n: "Kevin R.", t: "I see it 👀" }, // REAL
-  { at: 3554, n: "Mia S.", t: "yes!" }, // REAL
-  { at: 3556, n: "Shonda L.", t: "seeing it" }, // REAL
-  { at: 3609, n: "Kevin R.", t: "hype that couch up 🔥🔥" }, // REAL
-  { at: 3625, n: "Dee H.", t: "so smart" },
-  { at: 3725, n: "Marcus W.", t: "repeat buyers 👀" },
-  { at: 3785, n: "Greg D.", t: "repeat buyers is underrated" },
-  { at: 3842, n: "Jose R.", t: "yes" }, // REAL
-  { at: 3844, n: "Nate C.", t: "makes sense" }, // REAL
-  { at: 3846, n: "Rachel T.", t: "100%" }, // REAL
-  { at: 3850, n: "Nate C.", t: "love that people tag friends" },
-  { at: 3985, n: "Carlos G.", t: "weekend only works for me" },
-  { at: 4045, n: "Jose R.", t: "weekend flip, I can do that" },
-  { at: 4064, n: "Marcus W.", t: "yes I can" }, // REAL
-  { at: 4067, n: "Dee H.", t: "easily" }, // REAL
-  { at: 4070, n: "Carlos G.", t: "I can do 2" }, // REAL
-  { at: 4080, n: "Ashley P.", t: "for $500? absolutely" }, // REAL
-  { at: 4087, n: "Jordan B.", t: "yes" }, // REAL
-  { at: 4089, n: "Greg D.", t: "makes sense" }, // REAL
-  { at: 4113, n: "Lauren F.", t: "share it!" }, // REAL
-  { at: 4114, n: "Mia S.", t: "yes please" }, // REAL
-  { at: 4116, n: "Tony R.", t: "Let's go" }, // REAL
-  { at: 4117, n: "Tiffany A.", t: "go for it" }, // REAL
-  { at: 4120, n: "Kevin R.", t: "let's see it" }, // REAL
-  { at: 4185, n: "Jordan B.", t: "the pricing module would help me a lot" },
-  { at: 4255, n: "Dee H.", t: "flash sale strategy sounds fun" },
-  { at: 4325, n: "Nate C.", t: "there's an app too?" },
-  { at: 4370, n: "Dylan's Team", t: "Enroll link is right under the video 👇 Questions first? Book a call with Dylan right below it 📞", r: "h" },
-  { at: 4425, n: "Greg D.", t: "love the coaching calls" },
-  { at: 4445, n: "Ashley P.", t: "the couch app is a nice bonus" },
-  { at: 4480, n: "Dylan's Team", t: "Questions about the program? Hit Ask Dylan privately and he'll answer by email 📩", r: "h" },
-  { at: 4480, n: "Dylan's Team", t: "Questions? Tap 🔒 Ask Dylan privately and he'll answer by email 📩", r: "h" },
-  { at: 4646, n: "Chuck J.", t: "I missed a bit of the webinar, had to go feed my boy. Will there be a recording or a playbook emailed to the people who attended?" }, // REAL
-  { at: 4667, n: "Adam C.", t: "I've done $8,200 as my biggest month with a full-time teaching job" }, // REAL
-  { at: 4674, n: "Greg D.", t: "How could what you have benefit me? What's the biggest benefit?" }, // REAL
-  { at: 4748, n: "Lauren F.", t: "This is the only webinar I've ever been to that's been useful" }, // REAL
-  { at: 4764, n: "Brenda K.", t: "🔥🔥" }, // REAL
-  { at: 4769, n: "Nate C.", t: "Bro, this is awesome. Way to truly steward, maximize your business, and walk with Jesus while doing it. In the academy, do you show people how to set up the form system? I have a group of 3,600 people in it" }, // REAL
-  { at: 4814, n: "Dee H.", t: "Where do you get your helper and how much did you pay them?" }, // REAL
-  { at: 4867, n: "Cindy B.", t: "I'm a 63 year old woman. I can't move a couch by myself" }, // REAL
-  { at: 4897, n: "Carlos G.", t: "$15 a stop?" }, // REAL
-  { at: 4919, n: "Tiffany A.", t: "Do you think this will work in rural North Georgia?" }, // REAL
-  { at: 4933, n: "Mia S.", t: "What do you pay cleaners?" }, // REAL
-  { at: 4960, n: "Dylan's Team", t: "Still deciding? Book a quick call with the button under the video 📞", r: "h" },
-  { at: 4964, n: "Mia S.", t: "You give her 10%?" }, // REAL
-  { at: 4980, n: "Jose R.", t: "😂😂" }, // REAL
-  { at: 4987, n: "Jordan B.", t: "Best webinar I've ever been on" }, // REAL
-  { at: 4993, n: "Rachel T.", t: "screenshot the chat!" }, // REAL
-  { at: 5005, n: "Tasha M.", t: "Amen 🙏" }, // REAL
-  { at: 5021, n: "Ni A.", t: "Thank you Dylan!" }, // REAL
-  { at: 5023, n: "Chuck J.", t: "Merry Christmas brother" }, // REAL
-  { at: 5029, n: "Ashley P.", t: "Do we get the app if we join?" }, // REAL
-  { at: 5036, n: "Marcus W.", t: "Have a good night! 🙏" }, // REAL
+  { at: 9.8, n: "Carlos G.", t: "Houston, Texas 🤠" }, // REAL
+  { at: 11.0, n: "Erica V.", t: "Vancouver 👋" }, // REAL
+  { at: 11.6, n: "Travis H.", t: "Seattle here" }, // REAL
+  { at: 13.4, n: "Monica L.", t: "Little Rock, AR" }, // REAL
+  { at: 14.4, n: "Patrice W.", t: "Westchester, Pennsylvania" }, // REAL
+  { at: 15.6, n: "Oliver B.", t: "London 🇬🇧" }, // REAL
+  { at: 18.6, n: "Kevin R.", t: "Atlanta!" }, // REAL
+  { at: 19.4, n: "Ashley P.", t: "Indianapolis" }, // REAL
+  { at: 20.3, n: "Darnell J.", t: "Huntsville AL" }, // REAL
+  { at: 21.0, n: "Jordan B.", t: "LaGrange GA" }, // REAL
+  { at: 21.8, n: "Heather G.", t: "Kissimmee FL ☀️" }, // REAL
+  { at: 24.5, n: "Brenda K.", t: "Dallas TX" },
+  { at: 29.0, n: "Marcus W.", t: "Columbus GA 👋" },
+  { at: 34.0, n: "Dylan's Team", t: "Welcome in! Drop where you're watching from 👇", r: "h" },
+  { at: 39.0, n: "Lauren F.", t: "Charlotte NC" },
+  { at: 46.0, n: "Mike T.", t: "Ohio! Hi all" },
+  { at: 62.0, n: "Jose R.", t: "Phoenix" },
+  { at: 97.0, n: "Dee H.", t: "that's me. already on the plan, just want to speed it up" },
+  { at: 123.0, n: "Dylan's Team", t: "Grab a pen and paper, there's a lot coming 📝", r: "h" },
+  { at: 129.0, n: "Jordan B.", t: "got my notebook" },
+  { at: 140.0, n: "Nate C.", t: "faith based 🙏 love that" },
+  { at: 163.0, n: "Rachel T.", t: "this is exactly why I'm here" },
+  { at: 176.5, n: "Tasha M.", t: "the MLM starter kit is literally in my closet 😂" },
+  { at: 186.0, n: "Mike T.", t: "did DoorDash for a year. the gas killed me" },
+  { at: 227.6, n: "Kevin R.", t: "ALL IN 🔥" }, // REAL
+  { at: 228.2, n: "Rachel T.", t: "all in 🙌" }, // REAL
+  { at: 228.8, n: "Jose R.", t: "ALL IN" }, // REAL
+  { at: 229.5, n: "Shonda L.", t: "all in" }, // REAL
+  { at: 230.6, n: "Brandon S.", t: "all in" }, // REAL
+  { at: 231.4, n: "Candice M.", t: "ALL IN!" }, // REAL
+  { at: 232.2, n: "Tasha M.", t: "all in!" },
+  { at: 233.2, n: "Carlos G.", t: "ALL IN!!" },
+  { at: 234.6, n: "Dee H.", t: "all in 💯" },
+  { at: 236.0, n: "Lauren F.", t: "ALL IN" },
+  { at: 237.8, n: "Nate C.", t: "all in, let's go" },
+  { at: 240.0, n: "Greg D.", t: "all in" },
+  { at: 251.0, n: "Darnell J.", t: "needing money to start. every single time 😩" },
+  { at: 262.0, n: "Mia S.", t: "a what you picked problem. wow" },
+  { at: 286.6, n: "Mike T.", t: "pay off my truck" },
+  { at: 288.6, n: "Amanda S.", t: "emergency fund, finally" },
+  { at: 291.5, n: "Shonda L.", t: "knock out the credit cards" },
+  { at: 295.0, n: "Greg D.", t: "stop living paycheck to paycheck honestly" },
+  { at: 298.5, n: "Chris P.", t: "my wife could stay home with the baby" },
+  { at: 302.0, n: "Rachel T.", t: "my snowball would actually roll lol" },
+  { at: 306.0, n: "Tiffany A.", t: "tithe AND save. that's the dream" },
+  { at: 354.0, n: "Jordan B.", t: "find it, present it, build the audience. writing it down" },
+  { at: 366.0, n: "Mia S.", t: "in high school?? wow" },
+  { at: 380.5, n: "Tiffany A.", t: "on top of the Prius 😂😂" },
+  { at: 392.0, n: "Jose R.", t: "recession proof is huge right now" },
+  { at: 410.5, n: "Kayla R.", t: "48 hours!" },
+  { at: 431.0, n: "Brenda K.", t: "89% makes sense, I never buy new" },
+  { at: 458.5, n: "Greg D.", t: "people literally give them away on marketplace" },
+  { at: 470.5, n: "Jordan B.", t: "holy trinity 😂 I like it" },
+  { at: 507.0, n: "Lauren F.", t: "lol the barber 😂" },
+  { at: 556.5, n: "Marcus W.", t: "the Tesla 😂😂" },
+  { at: 562.0, n: "Dee H.", t: "$15-35 for a trailer? that's nothing" },
+  { at: 591.0, n: "Tasha M.", t: "a wedding tent 😂 love it" },
+  { at: 628.9, n: "Mike T.", t: "I CAN" }, // REAL
+  { at: 629.4, n: "Kevin R.", t: "I can 💪" }, // REAL
+  { at: 630.0, n: "Rachel T.", t: "I can!" }, // REAL
+  { at: 630.6, n: "Jose R.", t: "I CAN" }, // REAL
+  { at: 631.3, n: "Shonda L.", t: "i can" }, // REAL
+  { at: 632.1, n: "Marcus W.", t: "I can" }, // REAL
+  { at: 632.8, n: "Tasha M.", t: "I CAN 🙌" },
+  { at: 634.0, n: "Nate C.", t: "i can" },
+  { at: 635.5, n: "Amanda S.", t: "I can!" },
+  { at: 637.5, n: "Carlos G.", t: "I CAN" },
+  { at: 640.0, n: "Dee H.", t: "i can 👍" },
+  { at: 646.0, n: "Brenda K.", t: "beautiful family 🙏" },
+  { at: 661.0, n: "Nate C.", t: "amen 🙏🙏" },
+  { at: 709.3, n: "Jordan B.", t: "Hormozi!" }, // REAL
+  { at: 709.9, n: "Chris P.", t: "that's Alex Hormozi" }, // REAL
+  { at: 711.4, n: "Greg D.", t: "HORMOZI" },
+  { at: 712.8, n: "Jose R.", t: "hormozi 🔥" },
+  { at: 714.5, n: "Mia S.", t: "no way" },
+  { at: 735.0, n: "Darnell J.", t: "Gym Launch!" },
+  { at: 790.5, n: "Rachel T.", t: "wow, lost everything 😳" },
+  { at: 810.0, n: "Greg D.", t: "$15k a month in bills is scary" },
+  { at: 828.0, n: "Kevin R.", t: "Ryan Pineda is how I heard about this too" },
+  { at: 849.0, n: "Ashley P.", t: "same day!!" },
+  { at: 887.0, n: "Mike T.", t: "80 hours a week 😳" },
+  { at: 948.5, n: "Tiffany A.", t: "$86k 🔥🔥" },
+  { at: 968.5, n: "Lauren F.", t: "a couch flipping conference lol" },
+  { at: 1021.0, n: "Amanda S.", t: "1-2 couches a week. I can do that" },
+  { at: 1069.0, n: "Brenda K.", t: "Keon's story is crazy" },
+  { at: 1081.0, n: "Mia S.", t: "Corbin in high school 😳" },
+  { at: 1084.0, n: "Darnell J.", t: "a teenager doing 50k... no excuses" },
+  { at: 1121.0, n: "Nate C.", t: "lost a government job and came out ahead. wow" },
+  { at: 1171.0, n: "Jose R.", t: "$300 to $12,000?!" },
+  { at: 1183.0, n: "Mia S.", t: "free to $5k is wild" },
+  { at: 1233.5, n: "Dylan's Team", t: "Notebook out 📝 this next part is the good stuff", r: "h" },
+  { at: 1239.6, n: "Kevin R.", t: "I'M READY" }, // REAL
+  { at: 1240.1, n: "Shonda L.", t: "ready!" }, // REAL
+  { at: 1240.7, n: "Rachel T.", t: "I'm ready 📝" }, // REAL
+  { at: 1241.3, n: "Jose R.", t: "ready" }, // REAL
+  { at: 1242.2, n: "Tasha M.", t: "I'm ready" },
+  { at: 1243.2, n: "Marcus W.", t: "ready 💪" },
+  { at: 1244.6, n: "Carlos G.", t: "I'M READY" },
+  { at: 1246.2, n: "Lauren F.", t: "ready!!" },
+  { at: 1248.0, n: "Dee H.", t: "ready" },
+  { at: 1250.5, n: "Nate C.", t: "locked in 🔒" },
+  { at: 1265.0, n: "Greg D.", t: "the marketplace grind is real lol" },
+  { at: 1314.5, n: "Mike T.", t: "military family here 🇺🇸" },
+  { at: 1388.5, n: "Kayla R.", t: "game changer" },
+  { at: 1401.5, n: "Erica V.", t: "a thousand pickups from ONE store?" },
+  { at: 1465.5, n: "Brenda K.", t: "free > paying lol" },
+  { at: 1487, n: "Greg D.", t: "couches on autopilot 🙌" },
+  { at: 1549.2, n: "Kevin R.", t: "YES" },
+  { at: 1549.8, n: "Rachel T.", t: "yes!" },
+  { at: 1550.5, n: "Jose R.", t: "YES 🙌" },
+  { at: 1551.3, n: "Shonda L.", t: "yes" },
+  { at: 1552.2, n: "Amanda S.", t: "YES" },
+  { at: 1553.4, n: "Carlos G.", t: "yes please" },
+  { at: 1555.0, n: "Dee H.", t: "yesss" },
+  { at: 1556.8, n: "Marcus W.", t: "YES" },
+  { at: 1559.0, n: "Mia S.", t: "yes!" },
+  { at: 1656.5, n: "Mike T.", t: "I'm willing" },
+  { at: 1658.5, n: "Tasha M.", t: "willing 💪" },
+  { at: 1661.5, n: "Lauren F.", t: "I'll do the work" },
+  { at: 1668, n: "Darnell J.", t: "one relationship = 1,000 couches. crazy" },
+  { at: 1720, n: "Jordan B.", t: "writing my mission statement tonight" },
+  { at: 1780.5, n: "Chris P.", t: "donuts 😂 smart" },
+  { at: 1853, n: "Ashley P.", t: "within 24 hours 🔥" },
+  { at: 1874.5, n: "Greg D.", t: "$499 off a free pickup, wow" },
+  { at: 1904, n: "Monica L.", t: "so you're the free version of junk removal. smart" },
+  { at: 1965, n: "Patrice W.", t: "love that text, so polite" },
+  { at: 1973, n: "Kevin R.", t: "yes!" },
+  { at: 1977, n: "Jose R.", t: "I see it" },
+  { at: 1980, n: "Rachel T.", t: "makes sense" },
+  { at: 2024.5, n: "Brenda K.", t: "dark room pictures lol so true" },
+  { at: 2158, n: "Mike T.", t: "$950!!" },
+  { at: 2159.5, n: "Kayla R.", t: "from $50 🤯" },
+  { at: 2162, n: "Carlos G.", t: "the $28 steam cleaner 😂" },
+  { at: 2269.5, n: "Amanda S.", t: "$675 free delivery. good one" },
+  { at: 2315.3, n: "Rachel T.", t: "got it" },
+  { at: 2315.9, n: "Kevin R.", t: "makes sense" },
+  { at: 2316.6, n: "Jose R.", t: "got it" },
+  { at: 2317.5, n: "Shonda L.", t: "👍" },
+  { at: 2318.6, n: "Marcus W.", t: "got it" },
+  { at: 2320.5, n: "Dee H.", t: "makes sense!" },
+  { at: 2393, n: "Heather G.", t: "pumice stone, Folex, Zep. writing it down" },
+  { at: 2444, n: "Lauren F.", t: "people cut the couch off ALL the time lol" },
+  { at: 2539, n: "Greg D.", t: "3x rule, got it" },
+  { at: 2635, n: "Nate C.", t: "an app?? 👀" },
+  { at: 2677.6, n: "Amanda S.", t: "yes" }, // REAL
+  { at: 2678.6, n: "Mike T.", t: "absolutely, for $500 absolutely" }, // REAL
+  { at: 2682.5, n: "Kevin R.", t: "100%" },
+  { at: 2684, n: "Rachel T.", t: "in a heartbeat" },
+  { at: 2691.0, n: "Rachel T.", t: "got it" },
+  { at: 2691.6, n: "Kevin R.", t: "got it" },
+  { at: 2692.3, n: "Jose R.", t: "GOT IT" },
+  { at: 2693.2, n: "Shonda L.", t: "got it" },
+  { at: 2694.2, n: "Tasha M.", t: "got it 👍" },
+  { at: 2695.2, n: "Marcus W.", t: "got it" },
+  { at: 2696.8, n: "Carlos G.", t: "got it" },
+  { at: 2698.5, n: "Lauren F.", t: "someone get this man some water 💧😂" },
+  { at: 2750.5, n: "Greg D.", t: "that's me right now. starting over with every couch" },
+  { at: 2882.5, n: "Mia S.", t: "33 people?! that's encouraging" },
+  { at: 2901.0, n: "Jordan B.", t: "bait post 👀" },
+  { at: 2944.0, n: "Darnell J.", t: "that's genius" },
+  { at: 3007.0, n: "Kayla R.", t: "the FOMO is real lol" },
+  { at: 3054.5, n: "Lauren F.", t: "trade you one for one 😂😂" },
+  { at: 3102.0, n: "Tiffany A.", t: "ONE minute 🤯" },
+  { at: 3112.5, n: "Brenda K.", t: "bought it sight unseen, wow" },
+  { at: 3204.0, n: "Monica L.", t: "6th time buying! that's the goal" },
+  { at: 3241.0, n: "Erica V.", t: "33 members!! anybody can do that" },
+  { at: 3286.0, n: "Carlos G.", t: "5 seconds 😂🔥" },
+  { at: 3306.0, n: "Mike T.", t: "I can" },
+  { at: 3307.3, n: "Dee H.", t: "6 hours a week? easy" },
+  { at: 3333.5, n: "Amanda S.", t: "2 couches a weekend = $2k a month. that's my car payment AND student loan" },
+  { at: 3341.5, n: "Kevin R.", t: "yes" },
+  { at: 3342.2, n: "Rachel T.", t: "YES" }, // REAL
+  { at: 3343.0, n: "Alex M.", t: "yes" }, // REAL
+  { at: 3343.8, n: "Yaman K.", t: "yes 🙌" }, // REAL
+  { at: 3344.6, n: "Brandon S.", t: "yes" }, // REAL
+  { at: 3345.6, n: "Shonda L.", t: "yes!" },
+  { at: 3347.0, n: "Jose R.", t: "absolutely" },
+  { at: 3348.6, n: "Tasha M.", t: "yes, all day" },
+  { at: 3378.6, n: "Lex T.", t: "yes" }, // REAL
+  { at: 3379.4, n: "Alex M.", t: "absolutely" }, // REAL
+  { at: 3380.4, n: "Coleman R.", t: "let's go" }, // REAL
+  { at: 3381.8, n: "Collier B.", t: "yes" }, // REAL
+  { at: 3383.6, n: "Casey W.", t: "okay!" }, // REAL
+  { at: 3385.2, n: "Kevin R.", t: "yes please" },
+  { at: 3387.0, n: "Rachel T.", t: "share it!" },
+  { at: 3493.5, n: "Nate C.", t: "google ads for free couches 👀" },
+  { at: 3574.0, n: "Jordan B.", t: "I need that app" },
+  { at: 3610.0, n: "Jose R.", t: "pricing room is huge for a beginner" },
+  { at: 3631.0, n: "Greg D.", t: "wait what" },
+  { at: 3644.0, n: "Rachel T.", t: "$497?!" },
+  { at: 3645.5, n: "Kevin R.", t: "that's it??" },
+  { at: 3647.5, n: "Mike T.", t: "let's gooo 🙌" },
+  { at: 3650.5, n: "Shonda L.", t: "that's a no brainer" },
+  { at: 3658.5, n: "Dylan's Team", t: "👇 Enroll Now and Book a Call are right below the video", r: "h" },
+  { at: 3676.5, n: "Amanda S.", t: "Klarna 🙌 perfect" },
+  { at: 3711.0, n: "Greg D.", t: "a guarantee too? come on" },
+  { at: 3728.5, n: "Tasha M.", t: "one good flip and it's paid for" },
+  { at: 3816.0, n: "Rachel T.", t: "community debt payoff 🙏 love that" },
+  { at: 3824.0, n: "Dee H.", t: "the 10K award 🏆" },
+  { at: 3834.0, n: "Dylan's Team", t: "Drop your questions in the chat 👇", r: "h" },
+  { at: 3866.0, n: "Travis H.", t: "how much money do you recommend getting started with?" }, // REAL
+  { at: 3885.0, n: "Darnell J.", t: "should I hire help to lift couches?" }, // REAL
+  { at: 3903.0, n: "Lauren F.", t: "five flights 😂" },
+  { at: 3916.0, n: "Heather G.", t: "does this work in rural areas?" }, // REAL
+  { at: 3934.0, n: "Ashley P.", t: "can women do this?" }, // REAL
+  { at: 3946.5, n: "Patrice W.", t: "do you show people how to set up the form to get free couches in the academy?" }, // REAL
+  { at: 3965.0, n: "Chris P.", t: "how could this program benefit me? what's the biggest benefit?" }, // REAL
+  { at: 3991.0, n: "Monica L.", t: "what do you pay cleaners?" }, // REAL
+  { at: 4024.0, n: "Nate C.", t: "love that, keeping it in the family 🙏" },
+  { at: 4040.5, n: "Brenda K.", t: "thank you Dylan!" },
+  { at: 4042.0, n: "Nate C.", t: "God bless 🙏" }
 ];
