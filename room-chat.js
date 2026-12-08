@@ -269,7 +269,6 @@ window.CFA_ROOM_CHAT = [
   { at: 3385.2, n: "Kevin R.", t: "yes please" },
   { at: 3387.0, n: "Rachel T.", t: "share it!" },
   { at: 3389.0, n: "Gabriela S.", t: "yes!" },
-  { at: 3440.0, n: "Terrell G.", t: "the cleaning training 👀" },
   { at: 3493.5, n: "Nate C.", t: "google ads for free couches 👀" },
   { at: 3540.0, n: "Kyle O.", t: "this is a lot of stuff" },
   { at: 3574.0, n: "Jordan B.", t: "I need that app" },
