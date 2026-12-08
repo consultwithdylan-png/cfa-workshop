@@ -1,6 +1,8 @@
 # Couch Flipping Academy — Workshop Landing Page
 
 Live site: **https://www.couchflippingacademy.com**
+
+> **Since 2026-12-08 the homepage (`/`, `index.html`) is the evergreen training sign-up** (a copy of `training.html`; `/training` still works). The Saturday live-workshop registration page moved to **/workshop** (`workshop.html`). When you edit the evergreen sign-up page, change both `index.html` and `training.html` (keep them identical).
 Owner: Dylan Pabia, Couch Flipping Academy LLC (Fortson, GA)
 
 This is the registration page for the free weekly couch-flipping workshop (a webinar that sells the paid Couch Flipping Academy coaching program). Visitors register here, the lead goes to GoHighLevel (GHL), and GHL sends the email/SMS reminders.
@@ -26,7 +28,8 @@ GHL: evergreen sign-ups are only sent to GHL when `evergreen.ghlWebhookUrl` is s
 
 | File | What it is |
 |---|---|
-| `index.html` | The landing page. Sections, top to bottom: HERO (headline, video, "what you'll learn", countdown, form) → PAIN → TESTIMONIALS → WHY COUCHES → FAIL POINTS → ROADMAP → WHO IT'S FOR → FRAMEWORK → FAQ → FINAL CTA → legal footer. Each section starts with an HTML comment like `<!-- HERO -->`. |
+| `index.html` | Homepage = evergreen training sign-up (identical copy of `training.html`). |
+| `workshop.html` | The Saturday live-workshop landing page (was `index.html` until 2026-12-08). Sections, top to bottom: HERO (headline, video, "what you'll learn", countdown, form) → PAIN → TESTIMONIALS → WHY COUCHES → FAIL POINTS → ROADMAP → WHO IT'S FOR → FRAMEWORK → FAQ → FINAL CTA → legal footer. Each section starts with an HTML comment like `<!-- HERO -->`. |
 | `thank-you.html` | After registering: confirms the seat, offers add-to-calendar, and has the "showroom" mini-game where visitors walk around and meet students. |
 | `game.js` | The thank-you page game (canvas). A furniture showroom with couches, L/U sectionals, a counter, and student "booths". Student lines are in the `STUDENTS` object; the store sign text is drawn in `drawFloor`. Joystick sits on the right side on touch devices. |
 | `config.js` | **The settings file.** Workshop schedule, Zoom link, GHL webhook URL, GHL time zone. Most routine changes happen here. |
