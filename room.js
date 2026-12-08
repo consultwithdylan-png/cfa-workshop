@@ -56,7 +56,8 @@
         var wi = $("waitInfo"); wi.hidden = false;
         wi.innerHTML = '<div class="kicker">★ You’re in' + (S.first ? ", " + esc(S.first) : "") + ' ★</div><h2>The training starts in</h2><p class="muted">You’re early. Watch my students’ stories above while you wait 👆</p>' +
           '<div class="countdown big4" id="wcd"></div><p class="muted">' + esc(fmtTime(S.sessionAt)) + '</p>' +
-          '<p class="muted small-p">Keep this page open, or come back with this link. It’s yours alone.</p>' + calLinks() +
+          '<p class="muted small-p">Keep this page open, or come back with this link. It’s yours alone.</p>' +
+          '<p class="muted small-p">We also emailed you this link. Don’t see it? Check your spam folder and mark it “Not spam” so you get your reminders.</p>' + calLinks() +
           '<button type="button" class="linkbtn" id="copyLink">Copy my watch link</button>';
         var cb = $("copyLink"); if (cb) cb.onclick = function () { navigator.clipboard && navigator.clipboard.writeText(location.href).then(function () { cb.textContent = "Link copied ✓"; }); };
         startPromo();
