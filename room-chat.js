@@ -230,7 +230,7 @@ window.CFA_ROOM_CHAT = [
   { at: 2698.5, n: "Lauren F.", t: "someone get this man some water 💧😂" },
   { at: 2750.5, n: "Greg D.", t: "that's me right now. starting over with every couch" },
   { at: 2792.0, n: "Vanessa D.", t: "an army of couch buyers 😂" },
-  { at: 2848.0, n: "Tamika J.", t: "become the go-to couch person. love it" },
+  { at: 2848.0, n: "Tamika J.", t: "I am gonna be the couch person in my town" },
   { at: 2882.5, n: "Mia S.", t: "33 people?! that's encouraging" },
   { at: 2901.0, n: "Jordan B.", t: "bait post 👀" },
   { at: 2920.0, n: "Ricky S.", t: "leave the listing up. sneaky 😂" },
