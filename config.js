@@ -33,7 +33,10 @@ window.CFA_CONFIG = {
   links: {
     enroll: "https://app.cope.com/products/prod_kEBGRSl8",
     foundingmember: "https://app.cope.com/products/prod_fal1HLuO", // $497 Founding Member rate (the evergreen training's offer)
-    call: "https://api.leadconnectorhq.com/widget/bookings/bookwithcfa"
+    call: "https://api.leadconnectorhq.com/widget/bookings/bookwithcfa",
+    // $27 Couch Flipping Masterclass seat (masterclass.html buttons → /getticket → here). "" until the COPE product exists;
+    // until then the buttons just bring people back to /masterclass.
+    masterclass: ""
   },
 
   // Meta (Facebook) Pixel ID from Events Manager (a number, not secret). "" = off.
