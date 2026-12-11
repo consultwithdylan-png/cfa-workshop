@@ -483,3 +483,4 @@ footer .bottom{text-align:center;margin-top:24px}
   .mc-sticky small{display:block;font:600 12px/1.2 Inter,sans-serif;letter-spacing:0;opacity:.9;margin-top:3px}
   body:has(.mc-sticky) footer{padding-bottom:90px}
 }
+.mc-res{font-size:12px;color:#9fb3d9;margin:6px 0 0;letter-spacing:.02em}
