@@ -11,6 +11,22 @@
         s: q.get("utm_source") || "", c: q.get("utm_campaign") || "", r: document.referrer || "" })], { type: "text/plain" }));
     }
   } catch (e) {}
+  // Masterclass: carry the Facebook ids (and UTMs) into the COPE checkout as metadata, so the server-side
+  // Purchase (cfa-academy /api/cope-webhook) can be matched to the ad click.
+  if (name === "masterclass" && /^https:\/\/app\.cope\.com\//.test(to)) {
+    try {
+      var ck = function (k) { var m = document.cookie.match(new RegExp("(?:^|;\\s*)" + k + "=([^;]+)")); return m ? decodeURIComponent(m[1]) : ""; };
+      var qs = new URLSearchParams(location.search), meta = {};
+      var fbc = ck("_fbc") || (qs.get("fbclid") ? "fb.1." + Date.now() + "." + qs.get("fbclid") : "");
+      if (ck("_fbp")) meta.fbp = ck("_fbp");
+      if (fbc) meta.fbc = fbc;
+      var st = {}; try { st = JSON.parse(sessionStorage.getItem("cfa_utm") || "{}"); } catch (e) {}
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { var v = qs.get(k) || st[k]; if (v) meta[k] = v; });
+      var u = new URL(to);
+      Object.keys(meta).forEach(function (k) { u.searchParams.set("metadata[" + k + "]", meta[k]); if (/^utm_/.test(k)) u.searchParams.set(k, meta[k]); });
+      to = u.toString();
+    } catch (e) {}
+  }
   var a = document.getElementById("go");
   if (a) a.href = to;
   var fb = !!window.fbq;

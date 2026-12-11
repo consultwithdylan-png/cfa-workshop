@@ -212,5 +212,17 @@
 <script src="config.js?v=mc1"></script>
 <script src="pixel.js"></script>
 <script src="app.js"></script>
+<script>
+// ViewContent for Meta, and carry ad params (utm_*, fbclid) from the landing URL to /getticket.
+(function () {
+  try { window.CFA_FB && window.CFA_FB("ViewContent", { content_name: "masterclass", value: 27, currency: "USD" }); } catch (e) {}
+  try {
+    var q = new URLSearchParams(location.search), keep = new URLSearchParams(), st = {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "fbclid"].forEach(function (k) { if (q.get(k)) { keep.set(k, q.get(k)); st[k] = q.get(k); } });
+    if (Object.keys(st).length) sessionStorage.setItem("cfa_utm", JSON.stringify(st));
+    if (keep.toString()) document.querySelectorAll('a[href="/getticket"]').forEach(function (a) { a.href = "/getticket?" + keep.toString(); });
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
