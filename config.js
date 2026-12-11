@@ -36,7 +36,7 @@ window.CFA_CONFIG = {
     call: "https://api.leadconnectorhq.com/widget/bookings/bookwithcfa",
     // $27 Couch Flipping Masterclass seat (masterclass.html buttons → /getticket → here). "" until the COPE product exists;
     // until then the buttons just bring people back to /masterclass.
-    masterclass: ""
+    masterclass: "https://app.cope.com/products/prod_xKXpmLLo"
   },
 
   // Meta (Facebook) Pixel ID from Events Manager (a number, not secret). "" = off.
