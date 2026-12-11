@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You're In! | Couch Flipping Masterclass</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#040a1f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=mc1">
+</head>
+<body>
+<div class="bar">Couch Flipping Masterclass · <span data-when></span></div>
+<section class="slide ty-top">
+  <div class="wrap center" style="max-width:920px">
+    <img class="logo ty-logo" src="https://assets.cdn.filesafe.space/1BTr0PfdShOJjKXWB7Ab/media/68dbce9fb114c4dc3990479c.png" alt="Couch Flipping Academy">
+    <div class="kicker ty-kicker">★ Seat locked in ★</div>
+    <h1 id="hi" class="ty-h1">You're in! See you at the Masterclass.</h1>
+    <p class="muted ty-sub">Your personal join link is on its way to your inbox right now. Three quick things so you don't miss it:</p>
+    <ul class="ty-checks">
+      <li>Check your email from <b>login@couchflippingacademy.com</b>. Look in Promotions or Spam and move it to your main inbox</li>
+      <li>Block the time on your calendar: <span data-when></span></li>
+      <li>Bring your numbers — know what's left on your debt snowball</li>
+    </ul>
+  </div>
+</section>
+<section class="lounge">
+  <div class="wrap center" style="max-width:1000px">
+    <h2 class="ty-h2">Hey, before you leave&hellip; go talk to some of my <span class="blue">past students</span></h2>
+    <p class="muted ty-sub2">Walk up to anyone with a <span class="blue">&#9654;</span> over their head to hear about their results.</p>
+    <div id="room" class="room">
+      <canvas tabindex="0" aria-label="Game room: walk up to past students to watch their video testimonials"></canvas>
+      <button type="button" class="room-start"><span>&#9654;</span> Walk into the showroom</button>
+      <div class="joy" aria-hidden="true"><div class="joy-knob"></div></div>
+      <div class="room-prompt" hidden><div><b class="rp-name"></b><span class="rp-line"></span></div><button type="button">&#9654; Watch</button></div>
+    </div>
+    <div class="room-foot"><span class="room-hint"></span><span id="room-count"></span></div>
+    <div class="room-list"><span>Rather just pick someone?</span>
+      <button type="button" data-student="Nick">Nick</button><button type="button" data-student="Luke">Luke</button><button type="button" data-student="Jared">Jared</button><button type="button" data-student="Keon">Keon</button><button type="button" data-student="Korben">Korben</button><button type="button" data-student="Charles">Charles</button><button type="button" data-student="Jacob">Jacob</button><button type="button" data-student="Brian">Brian</button><button type="button" data-student="Cody">Cody</button>
+    </div>
+    <p class="fine" style="margin-top:34px">The debiting is done by COPE. Questions about your order? Email <a href="mailto:dylansellscouches@gmail.com">dylansellscouches@gmail.com</a>.</p>
+  </div>
+</section>
+<div id="vid-modal" class="vid-modal" hidden role="dialog" aria-modal="true" aria-label="Student story">
+  <div class="vid-box">
+    <button type="button" class="vid-close" aria-label="Close">&times;</button>
+    <div class="vid-frame"></div>
+    <div class="vid-cap"><b class="vid-name"></b><span class="vid-line"></span></div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script src="pixel.js"></script>
+<script src="app.js"></script>
+<script src="game.js"></script>
+<script>
+// Browser Purchase for Meta. COPE sends buyers here with ?order=<order id>. The COPE webhook sends the same Purchase
+// from the server with event id "mc-<order id>", so Meta counts it once. The amount comes from the course app
+// (/api/mc-order), which knows it once the webhook has the sale; if it hasn't arrived after ~8 s, send $27.
+(function () {
+  var q = new URLSearchParams(location.search), order = q.get("order") || "";
+  if (!order || !/^[\w-]{4,80}$/.test(order)) return;
+  var key = "cfa_mc_purchase_" + order;
+  try { if (localStorage.getItem(key)) return; } catch (e) {}
+  var api = (window.CFA_CONFIG || {}).mcOrderUrl || "https://learn.couchflippingacademy.com/api/mc-order";
+  var tries = 0, sent = false;
+  function send(value, items) {
+    if (sent) return; sent = true;
+    try { localStorage.setItem(key, "1"); } catch (e) {}
+    window.CFA_FB && window.CFA_FB("Purchase", { value: value, currency: "USD", content_name: "masterclass", content_ids: items || ["seat"], event_id: "mc-" + order });
+  }
+  function poll() {
+    tries++;
+    fetch(api + "?order=" + encodeURIComponent(order), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.found) send(j.value || 27, j.items);
+      else if (tries < 5) setTimeout(poll, 1600);
+      else send(27);
+    }).catch(function () { if (tries < 5) setTimeout(poll, 1600); else send(27); });
+  }
+  poll();
+})();
+</script>
+</body>
+</html>
