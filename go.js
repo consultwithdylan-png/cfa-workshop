@@ -24,6 +24,9 @@
       ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) { var v = qs.get(k) || st[k]; if (v) meta[k] = v; });
       var u = new URL(to);
       Object.keys(meta).forEach(function (k) { u.searchParams.set("metadata[" + k + "]", meta[k]); if (/^utm_/.test(k)) u.searchParams.set(k, meta[k]); });
+      // COPE's product link stores fbclid (and utm_*) itself and returns it as attribution.fbclid on the sale.
+      var clickId = qs.get("fbclid") || st.fbclid || (fbc ? fbc.split(".").slice(3).join(".") : "");
+      if (clickId) u.searchParams.set("fbclid", clickId);
       to = u.toString();
     } catch (e) {}
   }
