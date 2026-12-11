@@ -484,3 +484,24 @@ footer .bottom{text-align:center;margin-top:24px}
   body:has(.mc-sticky) footer{padding-bottom:90px}
 }
 .mc-res{font-size:12px;color:#9fb3d9;margin:6px 0 0;letter-spacing:.02em}
+/* Masterclass mobile tidy-up */
+@media (max-width:860px){
+  .hero h1.mc-h{font-size:calc((100vw - 40px) / 8.2)}
+  .hero h1.mc-h .pre{font-size:.86em;line-height:1}
+  .hero h1.mc-h .amtline{margin:.04em 0 .02em}
+  .hero h1.mc-h .amtline .amt{font-size:1.38em}
+  .hero h1.mc-h .amtline .pm{font-size:.86em}
+  .hero h1.mc-h .tail{font-size:.8em;margin-top:.18em}
+  .mc-res{font-size:11px;margin-top:2px}
+  .mc-3{font-size:17px;margin:10px 0 12px;letter-spacing:.04em}
+  .hero .eyebrow-sm{font-size:11px;letter-spacing:.12em}
+  .hero .boxtag{letter-spacing:.14em;font-size:13px;padding:7px 12px}
+  .bigcd-label{letter-spacing:.14em}
+  .mc-sticky{font-size:22px;padding:12px 10px 9px}
+  body:has(.mc-sticky){padding-bottom:84px}
+}
+@media (max-width:860px){
+  /* soften the bottom edge of the couch photo behind the masterclass hero */
+  body:has(.mc-sticky) .hero{background:linear-gradient(180deg,rgba(4,10,31,.55) 0,rgba(4,10,31,.45) 140px,rgba(4,10,31,.9) 340px,var(--navy-0) 440px),url("couch-scene.jpg") center top/100% auto no-repeat,var(--navy-0)}
+  body:has(.mc-sticky) .hero .sub{font-size:16px;line-height:1.55}
+}
