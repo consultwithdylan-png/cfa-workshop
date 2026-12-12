@@ -505,3 +505,17 @@ footer .bottom{text-align:center;margin-top:24px}
   body:has(.mc-sticky) .hero{background:linear-gradient(180deg,rgba(4,10,31,.55) 0,rgba(4,10,31,.45) 140px,rgba(4,10,31,.9) 340px,var(--navy-0) 440px),url("couch-scene.jpg") center top/100% auto no-repeat,var(--navy-0)}
   body:has(.mc-sticky) .hero .sub{font-size:16px;line-height:1.55}
 }
+
+/* Masterclass /getticket step 1 */
+.optin-page{min-height:100vh;background:radial-gradient(ellipse at top,#0b1f4d 0,var(--navy-0) 60%)}
+.optin-wrap{max-width:480px;margin:0 auto;padding:28px 18px 40px;text-align:center}
+.optin-wrap .logo{height:42px;width:auto;margin:0 auto 18px;display:block}
+.optin-wrap .form-card{text-align:left}
+.optin-wrap .form-card h3{font-size:32px;line-height:1.05}
+.optin-wrap .boxtag{font-size:13px;letter-spacing:.14em;padding:6px 11px;margin-bottom:12px}
+.steps{display:flex;gap:8px;justify-content:center;margin-bottom:16px;font:600 13px/1 Inter,sans-serif}
+.steps span{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:var(--muted)}
+.steps span.on{background:#1f6bff;border-color:#1f6bff;color:#fff}
+.optin-back{margin-top:16px;font-size:14px}.optin-back a{color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.optin-wrap .btn[disabled]{opacity:.7}
