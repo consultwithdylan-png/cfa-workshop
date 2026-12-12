@@ -519,3 +519,4 @@ footer .bottom{text-align:center;margin-top:24px}
 .optin-back{margin-top:16px;font-size:14px}.optin-back a{color:var(--muted)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .optin-wrap .btn[disabled]{opacity:.7}
+.tk-stack{display:block;width:100%;height:auto;margin:-4px 0 10px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
