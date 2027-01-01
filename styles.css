@@ -536,3 +536,14 @@ footer .bottom{text-align:center;margin-top:24px}
   .hero h1.mc-h-v2 .tail{font-size:.66em}
   .mc-soon{font-size:16px;padding:8px 13px;letter-spacing:.05em}
 }
+/* Masterclass hero spacing (2027-01-01): one even block, no gaps */
+.hero h1.mc-h-v2{margin:0 0 .12em}
+.hero .mc-soon+.mc-res{margin:8px 0 14px}
+@media (max-width:860px){
+  .hero h1.mc-h-v2{font-size:calc((100vw - 40px) / 9.2);margin-bottom:.1em}
+  .hero h1.mc-h-v2 .tail{font-size:.64em;margin-top:.22em}
+  .mc-soon{display:block;width:100%;box-sizing:border-box;text-align:center;margin:10px 0 0;padding:11px 12px;font-size:clamp(15px,4.3vw,18px)}
+  .hero .mc-soon+.mc-res{margin:8px 0 12px;text-align:center}
+  body:has(.mc-sticky) .hero p.sub{font-size:15.5px;line-height:1.5;margin:0 0 4px}
+  .hero .hero-vid{margin-top:16px}
+}
