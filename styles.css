@@ -555,12 +555,16 @@ footer .bottom{text-align:center;margin-top:24px}
 }
 /* Keep the fitted headline from ever widening the page while it is measured (a wider page makes iPhones enlarge other text) */
 .hero h1.mc-h-v2{overflow:hidden;max-width:100%}
-/* Masterclass: what you get (workbook + guide stack) */
-.mc-stack-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:center}
-.mc-guide{display:block;width:100%;height:auto;border-radius:18px;filter:drop-shadow(0 26px 50px rgba(0,123,216,.55))}
-.mc-stack .cta-row{text-align:left;margin-top:24px}
+/* Masterclass: what you get (Masterclass, workbook and guide) */
+.mc-trio{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px;align-items:end;max-width:980px;margin:30px auto 10px}
+.mc-trio figure{margin:0;min-width:0}
+.mc-trio img{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 40px rgba(0,123,216,.5))}
+.mc-trio img.flat{border-radius:10px;border:1px solid rgba(71,182,254,.35)}
+.mc-trio figcaption{margin-top:12px;font:600 15px/1 "Barlow Condensed","Inter",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-2)}
+.mc-stack .checks{max-width:720px;margin:26px auto 0;text-align:left}
 @media (max-width:860px){
-  .mc-stack-grid{grid-template-columns:1fr;gap:26px}
-  .mc-guide{max-width:260px;margin:0 auto}
-  .mc-stack h2{text-align:left}
+  .mc-trio{grid-template-columns:1fr 1fr;gap:16px 14px}
+  .mc-trio figure:first-child{grid-column:1 / -1}
+  .mc-trio figure:first-child img{max-width:420px;margin:0 auto}
+  .mc-trio figcaption{font-size:13px;margin-top:8px}
 }
