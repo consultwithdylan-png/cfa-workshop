@@ -568,3 +568,5 @@ footer .bottom{text-align:center;margin-top:24px}
   .mc-trio figure:first-child img{max-width:420px;margin:0 auto}
   .mc-trio figcaption{font-size:13px;margin-top:8px}
 }
+/* Masterclass: testimonials subheadline */
+.mc-t-sub{font:400 clamp(22px,2.6vw,30px)/1.15 "Bebas Neue",sans-serif;letter-spacing:.03em;color:var(--blue-2);margin:-4px auto 28px}
