@@ -547,3 +547,9 @@ footer .bottom{text-align:center;margin-top:24px}
   body:has(.mc-sticky) .hero p.sub{font-size:15.5px;line-height:1.5;margin:0 0 4px}
   .hero .hero-vid{margin-top:16px}
 }
+/* Headline lines fitted to the width on phones (masterclass.html sets each line's size) */
+@media (max-width:860px){
+  .hero h1.mc-h-v2 .ln{display:block;width:max-content;white-space:nowrap;line-height:.94}
+  .hero h1.mc-h-v2 .tail{margin-top:.28em}
+  .hero h1.mc-h-v2 .tail .ln{line-height:1}
+}

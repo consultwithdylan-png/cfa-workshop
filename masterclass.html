@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071334'/%3E%3Cpath d='M14 38v-8a5 5 0 0 1 10 0v3h16v-3a5 5 0 0 1 10 0v8a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z' fill='%2338b6ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=mc10">
+<link rel="stylesheet" href="styles.css?v=mc11">
 </head>
 <body>
 
@@ -28,7 +28,7 @@
       <img class="logo" src="https://assets.cdn.filesafe.space/1BTr0PfdShOJjKXWB7Ab/media/68dbce9fb114c4dc3990479c.png" alt="Couch Flipping Academy">
       <p class="eyebrow-sm">For baby-steppers who are doing everything right and still want it to go faster</p>
       <div class="boxtag">Couch Flipping Masterclass</div>
-      <h1 class="mc-h mc-h-v2"><span class="pre">Get out of debt faster, save more, and give <span class="grad">more generously</span></span><span class="tail blue">without getting a second job or starting a full-blown business</span></h1>
+      <h1 class="mc-h mc-h-v2" data-fit><span class="pre"><span class="ln">Get out of debt faster,</span> <span class="ln">save more, and give</span> <span class="ln grad">more generously</span></span><span class="tail blue"><span class="ln">without getting a second job</span> <span class="ln">or starting a full-blown business</span></span></h1>
       <p class="mc-soon">Start earning in the next 7 to 14 days</p>
       <p class="mc-res">Results vary. Yours depend on your effort and your market.</p>
       <p class="sub">A step-by-step masterclass where I show you exactly how I find couches for cheap or free, make them look like a showroom piece, and sell them to buyers who are already waiting. Watch it whenever you have time. No second job. No experience needed.</p>
@@ -282,6 +282,28 @@
 <script src="config.js?v=mc1"></script>
 <script src="pixel.js"></script>
 <script src="app.js"></script>
+<script>
+// Phones: size each headline line so it runs edge to edge (no short last lines). Desktop wraps normally.
+(function () {
+  var mq = window.matchMedia("(max-width:860px)");
+  var fit = function () {
+    document.querySelectorAll("[data-fit]").forEach(function (box) {
+      var lines = box.querySelectorAll(".ln");
+      lines.forEach(function (l) { l.style.fontSize = ""; });
+      if (!mq.matches) return;
+      var W = box.clientWidth;
+      lines.forEach(function (l) {
+        l.style.fontSize = "100px";
+        var w = l.getBoundingClientRect().width;
+        if (w > 0) l.style.fontSize = (Math.floor(100 * W / w * 0.99 * 10) / 10) + "px";
+      });
+    });
+  };
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  var t; addEventListener("resize", function () { clearTimeout(t); t = setTimeout(fit, 60); });
+})();
+</script>
 <script>
 // ViewContent for Meta, and carry ad params (utm_*, fbclid) from the landing URL to /getticket.
 (function () {
