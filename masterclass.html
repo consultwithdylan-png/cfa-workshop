@@ -16,7 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071334'/%3E%3Cpath d='M14 38v-8a5 5 0 0 1 10 0v3h16v-3a5 5 0 0 1 10 0v8a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z' fill='%2338b6ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=mc11">
+<link rel="stylesheet" href="styles.css?v=mc12">
 </head>
 <body>
 
@@ -290,13 +290,17 @@
     document.querySelectorAll("[data-fit]").forEach(function (box) {
       var lines = box.querySelectorAll(".ln");
       lines.forEach(function (l) { l.style.fontSize = ""; });
+      var tl = box.querySelector(".tail"); if (tl) tl.style.fontSize = "";
       if (!mq.matches) return;
-      var W = box.clientWidth;
-      lines.forEach(function (l) {
+      var W = box.clientWidth, min = 0, tail = box.querySelector(".tail");
+      if (tail) tail.style.fontSize = "";
+      box.querySelectorAll(".pre .ln").forEach(function (l) {
         l.style.fontSize = "100px";
         var w = l.getBoundingClientRect().width;
-        if (w > 0) l.style.fontSize = (Math.floor(100 * W / w * 0.99 * 10) / 10) + "px";
+        if (w > 0) { var px = Math.floor(100 * W / w * 0.99 * 10) / 10; l.style.fontSize = px + "px"; min = min ? Math.min(min, px) : px; }
       });
+      // The blue line under it is a subheadline: about half the size of the smallest headline line, lines balanced.
+      if (tail && min) tail.style.fontSize = (Math.round(min * 0.52 * 10) / 10) + "px";
     });
   };
   fit();
