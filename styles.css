@@ -526,3 +526,13 @@ footer .bottom{text-align:center;margin-top:24px}
 .optin-box{display:block;width:100%;max-width:420px;height:auto;margin:-6px auto 14px;filter:drop-shadow(0 0 22px rgba(71,182,254,.45)) drop-shadow(0 14px 22px rgba(0,0,0,.45))}
 .mc-mock-band{padding:10px 0 30px}
 .mc-mock{display:block;width:100%;height:auto;border-radius:18px;border:1px solid rgba(71,182,254,.4);box-shadow:0 26px 70px -26px rgba(0,123,216,.8)}
+/* Masterclass headline v2 (2027-01-01) */
+.hero h1.mc-h-v2 .pre{font-size:.92em;line-height:.98}
+.hero h1.mc-h-v2 .tail{font-size:.58em;margin-top:.3em;line-height:1.02}
+.mc-soon{display:inline-block;margin:14px 0 4px;padding:9px 16px;border-radius:999px;border:1px solid rgba(56,182,255,.7);background:rgba(31,107,255,.22);box-shadow:0 0 22px rgba(56,182,255,.35);font:600 clamp(18px,2.1vw,23px)/1.15 "Barlow Condensed",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#fff}
+@media (max-width:860px){
+  .hero h1.mc-h-v2{font-size:calc((100vw - 40px) / 10)}
+  .hero h1.mc-h-v2 .pre{font-size:1em}
+  .hero h1.mc-h-v2 .tail{font-size:.66em}
+  .mc-soon{font-size:16px;padding:8px 13px;letter-spacing:.05em}
+}
