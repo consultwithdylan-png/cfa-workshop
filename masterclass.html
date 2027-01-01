@@ -290,17 +290,13 @@
     document.querySelectorAll("[data-fit]").forEach(function (box) {
       var lines = box.querySelectorAll(".ln");
       lines.forEach(function (l) { l.style.fontSize = ""; });
-      var tl = box.querySelector(".tail"); if (tl) tl.style.fontSize = "";
       if (!mq.matches) return;
-      var W = box.clientWidth, min = 0, tail = box.querySelector(".tail");
-      if (tail) tail.style.fontSize = "";
-      box.querySelectorAll(".pre .ln").forEach(function (l) {
+      var W = box.clientWidth;
+      lines.forEach(function (l) {
         l.style.fontSize = "100px";
         var w = l.getBoundingClientRect().width;
-        if (w > 0) { var px = Math.floor(100 * W / w * 0.99 * 10) / 10; l.style.fontSize = px + "px"; min = min ? Math.min(min, px) : px; }
+        if (w > 0) l.style.fontSize = (Math.floor(100 * W / w * 0.99 * 10) / 10) + "px";
       });
-      // The blue line under it is a subheadline: about half the size of the smallest headline line, lines balanced.
-      if (tail && min) tail.style.fontSize = (Math.round(min * 0.52 * 10) / 10) + "px";
     });
   };
   fit();
