@@ -521,3 +521,6 @@ footer .bottom{text-align:center;margin-top:24px}
 .optin-wrap .btn[disabled]{opacity:.7}
 .tk-stack{display:block;width:100%;height:auto;margin:-4px 0 10px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
 .optin-stack{display:block;width:100%;max-width:380px;height:auto;margin:-6px auto 14px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.4))}
+/* Masterclass product box (recorded training) */
+.tk-box{display:block;width:auto;height:min(340px,88vw);margin:2px auto 14px;filter:drop-shadow(0 0 26px rgba(71,182,254,.45)) drop-shadow(0 18px 26px rgba(0,0,0,.45))}
+.optin-box{display:block;width:auto;height:min(260px,70vw);margin:-6px auto 14px;filter:drop-shadow(0 0 22px rgba(71,182,254,.45)) drop-shadow(0 14px 22px rgba(0,0,0,.45))}

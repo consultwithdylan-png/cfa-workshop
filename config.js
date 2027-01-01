@@ -86,3 +86,14 @@ window.CFA_CONFIG = {
     ghlWebhookUrl: ""
   }
 };
+
+// Preview copies (*.pages.dev): no Meta pixel or visit stats, and the Masterclass form saves nothing and opens no checkout.
+(function () {
+  if (!/\.pages\.dev$/.test(location.hostname)) return;
+  var C = window.CFA_CONFIG; C.metaPixelId = ""; C.statsUrl = ""; C.links.masterclass = "";
+  document.addEventListener("submit", function (e) {
+    if (!e.target || e.target.id !== "mcOptin") return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var m = e.target.querySelector(".form-msg"); if (m) m.textContent = "Preview only. Nothing was saved and checkout is off.";
+  }, true);
+})();
