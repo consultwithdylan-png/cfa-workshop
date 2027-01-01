@@ -555,3 +555,12 @@ footer .bottom{text-align:center;margin-top:24px}
 }
 /* Keep the fitted headline from ever widening the page while it is measured (a wider page makes iPhones enlarge other text) */
 .hero h1.mc-h-v2{overflow:hidden;max-width:100%}
+/* Masterclass: what you get (workbook + guide stack) */
+.mc-stack-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:center}
+.mc-guide{display:block;width:100%;height:auto;border-radius:18px;filter:drop-shadow(0 26px 50px rgba(0,123,216,.55))}
+.mc-stack .cta-row{justify-content:flex-start;margin-top:24px}
+@media (max-width:860px){
+  .mc-stack-grid{grid-template-columns:1fr;gap:26px}
+  .mc-guide{max-width:260px;margin:0 auto}
+  .mc-stack h2{text-align:left}
+}
