@@ -144,3 +144,12 @@ When you change `room.js`, `room-chat.js`, `evergreen.js` or `config.js`, bump t
 
 ### Masterclass step 1 (/getticket)
 `getticket.html` + `mc-optin.js`: name, email, phone (required) and the optional, unchecked SMS box. Sends them to cfa-academy `POST /api/mc-optin` (saved in Leads as source `masterclass-optin`), then `go.js` (`window.CFA_GO`) forwards to COPE with the Facebook ids/UTMs as before. If saving fails or takes 3+ seconds, it still goes to checkout. COPE links can't be prefilled, so buyers type name/email again there.
+
+## Paid funnels: guide and recorded Masterclass (branch `two-funnels`, built 2027-01-01, not live)
+Two funnels, both ending in the $49/month Academy founding membership:
+- **Funnel 1:** `/first-flip` ($7 "Your First Couch Flip" guide; the $27 recorded Masterclass is the order bump) → `/guide-thanks` (offers the Masterclass to anyone who skipped the bump) → `/masterclass-training` → `/academy-offer` → `/get-the-app`.
+- **Funnel 2:** `/masterclass-training` ($27 recorded Masterclass) → `/academy-offer` ($49/month) → `/get-the-app`.
+
+The live $27 Saturday seat page `/masterclass` is separate and unchanged. Settings are in `config.js` → `funnel`; every offer is `live: false` with no checkout link, so buttons read "Opening soon". On `*.pages.dev` preview copies, `config.js` turns off the Meta pixel and visit stats and shows the buttons as buyers will see them, but no checkout opens.
+Pages and graphics were recovered from Dylan's Dec 31 review drafts (the ChatGPT guide mockup is `img/ff/guide-mockup.webp`; Masterclass box and 3-part graphic are `img/mc/masterclass-box.webp` and `img/mc/masterclass-mockup.webp`). The cfa-academy side from Dec 31 (Masterclass-only app accounts, order check, price test stats) was not recovered, so `funnel.statusUrl` is "" and `/guide-thanks` offers the Masterclass without checking other devices.
+To go live: make the COPE products (guide $7, recorded Masterclass $27, Academy $49/month), put each product link in `config.js` → `funnel.*.checkout`, set COPE's thank-you pages (guide → /guide-thanks, Masterclass and bump → /academy-offer, Academy → /get-the-app), set the Masterclass as the guide's order bump in COPE, add refund terms, set `recordingReady: true` once it's recorded, then `live: true`.

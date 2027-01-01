@@ -86,3 +86,41 @@ window.CFA_CONFIG = {
     ghlWebhookUrl: ""
   }
 };
+
+// ===== Paid funnels (built 2027-01-01, not live yet) =====
+// Funnel 1: /first-flip ($7 guide, Masterclass as the order bump) → /guide-thanks (Masterclass offer if they skipped it)
+//           → /masterclass-training → /academy-offer ($49/month) → /get-the-app
+// Funnel 2: /masterclass-training ($27 recorded Masterclass) → /academy-offer ($49/month) → /get-the-app
+// The live $27 Saturday seat page (/masterclass) is separate and unchanged.
+// Buttons stay on "Opening soon" until an offer has live: true, a price, a COPE checkout link and (Masterclass) recordingReady: true.
+// Funnel pages load funnel.js (sales pages) or after.js (after checkout). funnel.js reads <html data-offer="...">.
+window.CFA_CONFIG.funnel = {
+  guide: { name: "Your First Couch Flip", content: "first-flip-guide", price: 7, checkout: null,
+    success: "https://www.couchflippingacademy.com/guide-thanks", cancel: "https://www.couchflippingacademy.com/first-flip",
+    refund: null, live: false, waitingOn: ["COPE product", "guide PDF delivery"] },
+  // $7 vs $1 guide price test. OFF. Needs the cfa-academy side (GUIDE_TEST_ID, /api/guide-visit) before it can run.
+  guideTest: { on: false, id: "guide-price-1", half: { price: 1, checkout: null }, visitUrl: "https://learn.couchflippingacademy.com/api/guide-visit" },
+  masterclass: { name: "Couch Flipping Masterclass", content: "masterclass-training", price: 27, checkout: null,
+    success: "https://www.couchflippingacademy.com/academy-offer", cancel: "https://www.couchflippingacademy.com/masterclass-training",
+    refund: null, recordingReady: false, live: false, waitingOn: ["COPE product", "recording", "app access"] },
+  academy: { name: "Couch Flipping Academy founding membership", content: "academy-monthly", price: 49, per: "/month", checkout: null,
+    success: "https://www.couchflippingacademy.com/get-the-app", cancel: "https://www.couchflippingacademy.com/get-the-app",
+    refund: null, live: false, waitingOn: ["COPE monthly plan"] },
+  statusUrl: "", // cfa-academy order check for /guide-thanks and /get-the-app. "" = not built on this branch
+  embed: { on: false, mode: "page", key: "", sdk: "https://unpkg.com/cope-sdk@0.1.10/dist/index.global.js", integrity: "" }
+};
+
+// Preview copies (*.pages.dev): no Meta pixel or visit stats, buttons look the way buyers will see them, and no checkout opens.
+(function () {
+  if (!/\.pages\.dev$/.test(location.hostname)) return;
+  var C = window.CFA_CONFIG, F = C.funnel;
+  C.metaPixelId = ""; C.statsUrl = "";
+  ["guide", "masterclass", "academy"].forEach(function (k) { F[k].live = true; F[k].recordingReady = true; F[k].refund = F[k].refund || "Refund terms are pending."; F[k].checkout = "https://app.cope.com/products/preview-only"; });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-buy]"); if (!a) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var t = document.getElementById("cfa-pv") || document.body.appendChild(Object.assign(document.createElement("div"), { id: "cfa-pv" }));
+    t.textContent = "Preview only. Checkout is off."; t.style.cssText = "position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#ffd34d;color:#1a1400;font:600 15px Inter,sans-serif;padding:12px 18px;border-radius:10px;z-index:99";
+    clearTimeout(t.h); t.h = setTimeout(function () { t.style.display = "none"; }, 2500);
+  }, true);
+})();
